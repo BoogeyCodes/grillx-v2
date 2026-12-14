@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 4.6rem;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-gx-bg font-body text-gx-cream antialiased;
+    overflow-x: hidden;
+  }
+  /* smoky flame ambient field behind everything */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(1100px 700px at 80% -10%, rgba(255, 90, 31, 0.2), transparent 55%),
+      radial-gradient(900px 600px at 0% 108%, rgba(255, 194, 71, 0.12), transparent 55%),
+      #0c0a09;
+  }
+}
+
+@layer components {
+  /* Small outlined mono button used across the editorial pages */
+  .gx-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-gx-gold/40 px-4 py-2 font-mono text-[0.62rem] uppercase tracking-[0.25em] text-gx-cream transition-colors hover:border-gx-gold hover:bg-gx-gold hover:text-gx-bg;
+  }
+  .gx-kicker {
+    @apply flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.35em] text-gx-muted;
+  }
+  .gx-btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gx-red px-7 py-3.5 font-mono text-[0.7rem] uppercase tracking-[0.25em] text-white transition-colors duration-200 hover:bg-gx-red-deep;
+  }
+  .gx-btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-gx-gold-light to-gx-gold px-7 py-3.5 font-display text-lg uppercase tracking-wide text-gx-bg shadow-lg shadow-gx-gold/40 transition-transform duration-200 hover:-translate-y-0.5;
+  }
+  .gx-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gx-gold/30 px-6 py-3 font-display text-lg uppercase tracking-wide text-gx-cream transition-colors duration-200 hover:border-gx-gold hover:text-gx-gold;
+  }
+  .gx-sheen {
+    @apply pointer-events-none absolute left-0 top-0 h-full w-2/5 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-shine;
+  }
+  /* Premium bezel: inset top highlight + layered depth shadow (skeuomorphic) */
+  .gx-bezel {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 210, 0.12),
+      inset 0 0 0 1px rgba(255, 90, 31, 0.06),
+      0 2px 6px rgba(0, 0, 0, 0.5),
+      0 18px 46px -22px rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* Giant cream→peach→flame headline fill used across the editorial sections */
+.gx-word {
+  background: linear-gradient(180deg, #fff6e9 0%, #ffd9b0 45%, #ff9a5a 78%, #e2541f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===================== Platter (rotating marble table) ===================== */
+.pt-gold {
+  background: linear-gradient(90deg, #7a5a24, #e9c77e 22%, #fff0c2 38%, #c9a052 55%, #f1d58f 75%, #6d4f1d);
+}
+.pt-edge {
+  background: linear-gradient(90deg, #8d7f6c, #d9cfbf 30%, #efe8dc 45%, #b8ab97 70%, #6f6352);
+}
+.pt-edge--dark {
+  background: linear-gradient(90deg, #050404, #2a2421 30%, #3a332e 45%, #1a1614 70%, #050404);
+}
+/* fluted column */
+.pt-column {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.55), rgba(255,255,255,.18) 34%, rgba(0,0,0,.08) 58%, rgba(0,0,0,.65)),
+    repeating-linear-gradient(90deg, #ece6db 0 7%, #c8bfb0 7% 9.5%);
+}
+.pt-column--dark {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.7), rgba(255,220,160,.12) 34%, rgba(0,0,0,.1) 58%, rgba(0,0,0,.75)),
+    repeating-linear-gradient(90deg, #2b2522 0 7%, #15110f 7% 9.5%);
+}
+.pt-plate { box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.pt-plate--white {
+  background: radial-gradient(closest-side, #fbf8f2 0 60%, #e2dacd 64%, #fffdf8 72%, #efe9df 86%, #d9b46c 92%, #f6f0e4 95%, #c9bfae 100%);
+}
+.pt-plate--black {
+  background: radial-gradient(closest-side, #2b2623 0 60%, #121010 64%, #342e2a 74%, #1b1715 88%, #b8925a 92%, #221d1a 95%, #0b0908 100%);
+}
+.pt-plate--copper {
+  background: radial-gradient(closest-side, #3a2419 0 58%, #6b3a1e 62%, #c97b42 72%, #f0b47a 82%, #9a5226 92%, #d48a4c 96%, #5a2d14 100%);
+}
+
+/* Hero stage sizing: the table centre lands at ~60% of the screen. */
+.ph-stage { --pw: min(124vw, 74svh); width: var(--pw); top: calc(60svh - var(--pw) * 0.38); }
+@media (min-width: 768px) {
+  .ph-stage { --pw: min(57vw, 98svh, 980px); top: calc(64svh - var(--pw) * 0.38); }
+}
+
+/* Giant word: letters rise in, the old word leaves upwards. */
+.ph-l { display: inline-block; opacity: 0; transform: translateY(105%) rotate(5deg); transition: none; }
+.is-on .ph-l {
+  opacity: 1; transform: none;
+  transition: transform .95s cubic-bezier(.16,1,.3,1), opacity .4s ease;
+  transition-delay: calc(var(--i) * 45ms + 120ms);
+}
+.is-off .ph-l {
+  opacity: 0; transform: translateY(-105%) rotate(-5deg);
+  transition: transform .6s cubic-bezier(.7,0,.84,0), opacity .6s ease;
+  transition-delay: calc(var(--i) * 25ms);
+}
+
+/* Slow drifting smoke made of soft gradients (no blur filters: they are slow). */
+@keyframes ph-drift {
+  0%, 100% { transform: translate3d(-4%, 0, 0) scale(1); }
+  50% { transform: translate3d(5%, -3%, 0) scale(1.12); }
+}
+.ph-smoke { animation: ph-drift 18s ease-in-out infinite; will-change: transform; }
+
+@keyframes ph-steam {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  30% { opacity: .5; }
+  100% { transform: translate3d(var(--sx, 0), -120%, 0) scale(1.5); opacity: 0; }
+}
+.ph-steam { animation: ph-steam 3.2s ease-out infinite; background: radial-gradient(closest-side, rgba(255,250,240,.55), transparent); }
+
+@keyframes ph-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* The dish in front of the table breathes a little while it's being served. */
+@keyframes pt-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5%) rotate(-1.5deg); }
+}
+.pt-bob { animation: pt-bob 2.6s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .pt-bob { animation: none; } }
