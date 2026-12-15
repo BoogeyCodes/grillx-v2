@@ -18,7 +18,18 @@ const img = (name) => 'images/food/' + name
 const slugify = (s) => s.toLowerCase().replace(/à/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const PHOTOS = new Set(['beef-patty-burger', 'behari-kabab-pizza', 'broast', 'bun-plaster', 'cheese-lover-pizza', 'chicken-a-la-kiev', 'chicken-cheese-shawarma', 'chicken-chowmein', 'chicken-corn-soup', 'chicken-fajita-burger', 'chicken-jalapeno-steak', 'chicken-mushroom-steak', 'chicken-nuggets-with-fries', 'chicken-parmesan', 'chicken-pepper-steak', 'chicken-sandwich', 'chicken-shawarma', 'chicken-supreme-pizza', 'chicken-tenders-with-fries', 'chicken-tikka-sandwich', 'chutney-roll', 'classic-beef-burger', 'classic-club-sandwich', 'crispy-chicken-strips-with-fries', 'crispy-chicken-wings', 'crispy-crunch-burger', 'crown-crust-pizza', 'fajita-pizza', 'fettuccine-alfredo', 'fish-burger-seasonal', 'fish-chips-seasonal', 'garlic-chicken-mushroom-steak', 'garlic-mayo-fries', 'grill-x-special-pizza', 'grilled-chicken-burger', 'grilled-chicken-cheese-sandwich', 'grilled-chicken-wings', 'hot-sour-soup', 'kabab-stuffer-pizza', 'loaded-fries', 'malai-boti-pizza', 'masala-fries', 'mexican-pizza', 'moroccan-chicken-steak', 'nugget-wrap', 'oven-baked-sandwich', 'paratha-roll', 'patty-burger', 'penne-arrabiata', 'peri-peri-pizza', 'pizza-fries', 'plain-fries', 'sesame-honey-wings', 'shami-burger', 'shawarma-platter', 'special-crunchy-pasta', 'spicy-fettuccine', 'spicy-grilled-chicken', 'sweet-chilli-wings', 'tarragon-chicken-steak', 'texas-chicken-burger', 'tikka-pizza', 'tortilla-wrap', 'vegetable-chowmein', 'vegetarian-pizza', 'yum-pum-burger', 'zinger-burger', 'zinger-paratha', 'zinger-shawarma', 'zinger-tower-burger', ])
 /** Real photo for a menu item, or null when the restaurant has none. */
-export const photoOf = (name) => (PHOTOS.has(slugify(name)) ? 'images/menu/' + slugify(name) + '.webp' : null)
+// A few source photos are unusable (hands in shot, wrong dish, extreme close-ups);
+// those dishes borrow the photo of the closest dish on the menu.
+const PHOTO_ALIAS = {
+  'chicken-fajita-burger': 'grilled-chicken-burger',
+  'chicken-cheese-shawarma': 'chicken-shawarma',
+  'chicken-tikka-sandwich': 'chicken-sandwich',
+  'chicken-pepper-steak': 'steak-sizzler', // source photo carried a stock watermark
+}
+export const photoOf = (name) => {
+  const slug = slugify(name)
+  return PHOTOS.has(slug) ? 'images/menu/' + (PHOTO_ALIAS[slug] || slug) + '.webp' : null
+}
 // Background-removed versions (rembg, local) so dishes can stand on the spinning
 // tables. Three photos didn't cut cleanly and are left out.
 const NO_CUT = new Set(['chicken-fajita-burger', 'chicken-tikka-sandwich', 'yum-pum-burger'])
@@ -278,7 +289,7 @@ export const catShow = {
   burgers: { cut: cut('hero'), parts: 'burger', word: 'Burgers', enter: 'drop', tagline: 'Flame-grilled patties, toasted buns, stacked high and served hot.' },
   pizza: { cut: cut('supreme'), parts: 'pizza', word: 'Pizza', enter: 'spin', tagline: 'Hand-stretched and loaded edge to edge, pulled from the oven bubbling.' },
   steak: { cut: cut('jalapeno'), tile: 'images/menu-cut/steak-tile.webp', parts: 'steak', word: 'Steaks', enter: 'zoom', tagline: 'Chicken steaks seared over open flame and finished with signature sauces.' },
-  stuffchicken: { cut: cut('grilledchicken'), tile: 'images/menu-cut/stuffed-chicken-tile.webp', parts: 'steak', word: 'Grilled', enter: 'sizzle', tagline: 'Whole chicken, stuffed and slow-grilled till golden and juicy.' },
+  stuffchicken: { cut: cut('grilledchicken'), tile: 'images/menu-cut/stuffed-chicken-tile.webp', parts: 'steak', word: 'Grilled', enter: 'sizzle', tagline: 'Chicken breast stuffed with a cheesy herb filling, grilled till golden and juicy.' },
   broast: { cut: cut('crispy'), tile: 'images/menu-cut/broast.webp', parts: 'zinger', word: 'Broast', enter: 'bounce', tagline: 'Crispy, crunchy, perfectly spiced broasted chicken.' },
   wrap: { cut: cut('shawarma'), tile: 'images/menu-cut/paratha-roll.webp', parts: 'club', word: 'Wraps', enter: 'slide', tagline: 'Shawarmas, parathas and tortilla wraps, rolled fresh to order.' },
   sandwich: { cut: cut('club'), tile: 'images/menu-cut/oven-baked-sandwich.webp', parts: 'club', word: 'Sandwich', enter: 'flip', tagline: 'Grilled, clubbed and oven-baked. Stacked sandwiches done right.' },
@@ -293,6 +304,9 @@ export const catShow = {
 // Each section has its own light: the home table washes the whole screen in
 // it when that dish comes round, and category pages reuse it.
 // bg = base colour, glow = "r,g,b" of the light, ink = tint of the giant word.
+/** The section's signature picture: the hand-picked tile photo if there is one. */
+export const showImg = (id) => catShow[id].tile || catShow[id].cut
+
 export const catTheme = {
   burgers: { bg: '#1f0f05', glow: '255,122,26', ink: '#ffc247' },
   pizza: { bg: '#5a100c', glow: '255,92,60', ink: '#ffe2b8', pattern: 'gingham' },
@@ -318,10 +332,10 @@ export const platterDishes = [
     desc: 'Thick beef patty off the open flame, crisp lettuce, tomato and melted cheese in a toasted bun.' },
   { cat: 'pizza', name: 'Chicken Supreme Pizza', word: 'Pizza', img: pcut('supreme'), plate: 'copper', parts: 'pizza',
     desc: 'Chicken, peppers and red onion over a blanket of cheese, pulled from the oven still bubbling.' },
-  { cat: 'steak', name: 'Chicken Jalapeno Steak', word: 'Steak', img: pcut('jalapeno'), plate: 'black', parts: 'steak',
-    desc: 'Chicken steak seared over the flame with charred chillies and our jalapeño sauce.' },
-  { cat: 'appetizer', name: 'Grilled Chicken Wings', word: 'Wings', img: pcut('wings'), plate: 'white', parts: 'wings',
-    desc: 'Charred on the grill and finished with rosemary. The starter that never stays on the plate.' },
+  { cat: 'steak', name: 'Chicken Mushroom Steak', word: 'Steak', img: 'images/menu-cut/chicken-mushroom-steak.webp', plate: 'black', parts: 'steak',
+    desc: 'Flame-grilled chicken steak in a creamy mushroom sauce, served with sides.' },
+  { cat: 'appetizer', name: 'Sesame Honey Wings', word: 'Wings', img: 'images/menu-cut/sesame-honey-wings.webp', plate: 'white', parts: 'wings',
+    desc: 'Sticky honey-glazed wings, showered in toasted sesame.' },
   { cat: 'fries', name: 'Masala Fries', word: 'Fries', img: pcut('masalafries'), plate: 'black', parts: 'fries',
     desc: 'Golden fries tossed in house masala. Crunchy, spicy, impossible to share.' },
   { cat: 'pasta', name: 'Penne Arrabiata', word: 'Pasta', img: pcut('pasta'), plate: 'white', parts: 'pasta', mask: 'radial-gradient(52% 56% at 50% 46%, #000 72%, transparent 100%)',

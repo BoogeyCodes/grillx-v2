@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsapSetup.js'
-import { categories, catShow, catTheme, fmtPrice } from '../data/menu.js'
+import { categories, catShow, catTheme, fmtPrice, showImg } from '../data/menu.js'
 
 const BASE = import.meta.env.BASE_URL
 const pad = (n) => String(n).padStart(2, '0')
@@ -62,7 +62,7 @@ export default function KitchenGrid() {
                 {/* the dish gets its own band between the header and the title, so it never covers the text */}
                 <div className="relative my-2 min-h-0 flex-1">
                   <img
-                    src={BASE + (catShow[c.id].tile || catShow[c.id].cut)}
+                    src={BASE + (catShow[c.id].tile || showImg(c.id))}
                     alt=""
                     loading="lazy"
                     decoding="async"

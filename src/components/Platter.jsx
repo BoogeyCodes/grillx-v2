@@ -15,7 +15,8 @@ const FADE = 'linear-gradient(to top, transparent 0%, #000 6%)'
  *
  * Every frame only writes transforms on ~10 elements, so it stays cheap.
  *
- * dishes: [{ key, img, kind: 'cut' | 'photo', plate: 'white' | 'black' | 'copper', label }]
+ * dishes: [{ key, img, kind: 'cut' | 'photo', plate: 'white' | 'black' | 'copper', label, inset? }]
+ *   kind 'photo' lies flat on the plate (pizzas); inset is its margin in % of the plate.
  */
 const Platter = forwardRef(function Platter({
   dishes,
@@ -312,7 +313,7 @@ const Platter = forwardRef(function Platter({
                 <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 rounded-[50%]" style={{ width: P * 1.08, height: P * K * 1.15, marginTop: -P * K * 0.42, background: 'radial-gradient(closest-side, rgba(0,0,0,.55), transparent)' }} />
                 <span ref={(el) => (plateEls.current[i] = el)} className={`pt-plate pt-plate--${d.plate || 'white'} absolute inset-0 rounded-full`}>
                   {d.kind === 'photo' && (
-                    <img ref={(el) => (dropEls.current[i] = el)} src={BASE + d.img} alt="" draggable="false" loading="lazy" decoding="async" className="absolute inset-[13%] h-[74%] w-[74%] rounded-full object-cover" />
+                    <img ref={(el) => (dropEls.current[i] = el)} src={BASE + d.img} alt="" draggable="false" loading="lazy" decoding="async" className="absolute rounded-full object-cover" style={{ inset: `${d.inset ?? 13}%`, width: `${100 - 2 * (d.inset ?? 13)}%`, height: `${100 - 2 * (d.inset ?? 13)}%` }} />
                   )}
                 </span>
                 {d.kind !== 'photo' && (

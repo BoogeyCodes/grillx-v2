@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { brand, branches, categories } from '../data/menu.js'
 import { Wordmark } from './Navbar.jsx'
 
@@ -53,5 +53,15 @@ function FooterCol({ title, children }) {
   )
 }
 function FooterLink({ to, children }) {
-  return <Link to={to} className="font-elegant text-xl text-gx-cream/90 transition-colors hover:text-gx-gold-light">{children}</Link>
+  const here = useLocation().pathname === to
+  return (
+    <Link
+      to={to}
+      aria-current={here ? 'page' : undefined}
+      className={`group flex items-center gap-3 font-elegant text-xl transition-colors ${here ? 'text-gx-gold' : 'text-gx-cream/90 hover:text-gx-gold-light active:text-gx-gold'}`}
+    >
+      <span aria-hidden="true" className={`h-px flex-none transition-all duration-300 ${here ? 'w-5 bg-gx-gold' : 'w-2 bg-gx-gold/40 group-hover:w-4 group-hover:bg-gx-gold'}`} />
+      {children}
+    </Link>
+  )
 }

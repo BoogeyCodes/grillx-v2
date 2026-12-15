@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsapSetup.js'
 import CategoryHero from '../components/CategoryHero.jsx'
 import CategoryTable from '../components/CategoryTable.jsx'
-import { categories, catShow, fmtPrice, photoOf } from '../data/menu.js'
+import { categories, catShow, fmtPrice, photoOf, showImg } from '../data/menu.js'
 import { useItemModal } from '../context/ModalContext.jsx'
 
 const BASE = import.meta.env.BASE_URL
@@ -82,7 +82,7 @@ function CategoryView({ cat, index }) {
               {catShow[next.id].word}
             </span>
             <img
-              src={BASE + catShow[next.id].cut}
+              src={BASE + showImg(next.id)}
               alt=""
               loading="lazy"
               className="hidden w-[min(30vw,340px)] object-contain transition-transform duration-700 ease-out group-hover:-rotate-6 group-hover:scale-110 md:block"
@@ -108,7 +108,7 @@ function DishCard({ item, cat, n }) {
         {photo ? (
           <img src={BASE + photo} alt={item.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
         ) : (
-          <img src={BASE + catShow[cat.id].cut} alt={item.name} loading="lazy" className="h-full w-full object-contain p-6 transition-transform duration-700 ease-out group-hover:scale-110" />
+          <img src={BASE + showImg(cat.id)} alt={item.name} loading="lazy" className="h-full w-full object-contain p-6 transition-transform duration-700 ease-out group-hover:scale-110" />
         )}
         <span className="absolute left-4 top-4 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.2em] text-gx-cream">{pad(n)}</span>
       </button>

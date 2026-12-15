@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { introDone, scrollToTarget } from '../lib/smooth.js'
-import { categories, catShow, fmtPrice } from '../data/menu.js'
+import { categories, catShow, fmtPrice, showImg } from '../data/menu.js'
 import { particleSlots } from './Ingredients.jsx'
 import { Dish, Particles, Seal, makeParallax } from './Plate.jsx'
 
@@ -141,13 +141,14 @@ export default function CategoryHero({ cat, index }) {
   }, [cat.id])
 
   return (
-    <section ref={root} onMouseMove={(e) => parallax.current(e)} className="relative h-[100svh] min-h-[620px] overflow-hidden">
+    <section ref={root} onMouseMove={(e) => parallax.current(e)} className="relative flex flex-col overflow-hidden pb-10 md:block md:h-[100svh] md:min-h-[620px] md:pb-0">
       <div className="pointer-events-none absolute left-1/2 top-[46%] aspect-square w-[min(900px,120vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,110,40,.30),rgba(255,90,31,.08)_45%,transparent_68%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-gx-bg via-gx-bg/60 to-transparent" />
 
-      <div ref={stage} className="absolute left-1/2 top-[54%] aspect-square w-[min(84vw,54svh)] -translate-x-1/2 -translate-y-1/2 md:top-[47%] md:w-[min(46vw,64svh)]">
+      {/* Phones: the dish sits under the copy (order-2) so the two never overlap. Desktop: centred stage. */}
+      <div ref={stage} className="relative order-2 mx-auto mt-6 aspect-square w-[min(82vw,44svh)] md:absolute md:left-1/2 md:top-[47%] md:mt-0 md:w-[min(46vw,64svh)] md:-translate-x-1/2 md:-translate-y-1/2">
         <div ref={dishLayer} className="absolute inset-0">
-          <Dish data-dish src={show.cut} alt={cat.name} live eager />
+          <Dish data-dish src={showImg(cat.id)} alt={cat.name} live eager />
         </div>
         <div ref={partsLayer} className="absolute inset-0">
           <Particles set={show.parts} live />
@@ -156,16 +157,16 @@ export default function CategoryHero({ cat, index }) {
       </div>
 
       {/* Giant word */}
-      <div data-bigword className="pointer-events-none absolute inset-x-0 bottom-[70px] z-20 flex justify-center sm:bottom-[8svh] md:bottom-[6svh]">
-        <h1 className="flex overflow-hidden whitespace-nowrap py-[0.06em] font-chunk text-[clamp(4rem,18vw,14rem)] font-black leading-[0.86] tracking-[-0.02em]" aria-label={cat.name}>
+      <div data-bigword aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[6svh] z-20 hidden justify-center md:flex">
+        <div className="flex overflow-hidden whitespace-nowrap py-[0.06em] font-chunk text-[clamp(4rem,18vw,14rem)] font-black leading-[0.86] tracking-[-0.02em]">
           {show.word.split('').map((ch, k) => (
             <span key={k} data-c aria-hidden="true" className="gx-word inline-block">{ch}</span>
           ))}
-        </h1>
+        </div>
       </div>
 
       {/* Left copy */}
-      <div data-copy className="absolute inset-x-0 top-[80px] z-30 px-[max(18px,env(safe-area-inset-left))] md:left-[max(28px,4vw)] md:right-auto md:top-[18svh] md:w-[min(360px,30vw)] md:px-0">
+      <div data-copy className="relative order-1 z-30 px-[max(18px,env(safe-area-inset-left))] pt-[92px] md:absolute md:left-[max(28px,4vw)] md:right-auto md:top-[18svh] md:w-[min(360px,30vw)] md:px-0 md:pt-0">
         <nav className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">
           <Link to="/" className="transition-colors hover:text-gx-gold">Home</Link>
           <span className="mx-2 text-gx-red">/</span>
@@ -175,10 +176,10 @@ export default function CategoryHero({ cat, index }) {
           <span className="font-elegant text-5xl italic leading-none text-gx-gold md:text-6xl">{pad(index + 1)}</span>
           <span className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">/ {pad(categories.length)} sections</span>
         </div>
-        <h2 className="mt-2 font-elegant text-[2.1rem] leading-[0.95] text-gx-cream md:mt-4 md:text-[2.8rem]">
+        <h1 className="mt-2 font-elegant text-[clamp(2.2rem,10vw,2.8rem)] leading-[0.95] text-gx-cream md:mt-4 md:text-[2.8rem]">
           {cat.name}
-        </h2>
-        <p className="mt-3 hidden max-w-[34ch] text-sm leading-relaxed text-gx-muted md:block">{show.tagline}</p>
+        </h1>
+        <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-gx-muted">{show.tagline}</p>
         <p className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.25em] text-gx-gold-light md:mt-5">
           {cat.items.length} {cat.items.length === 1 ? 'dish' : 'dishes'} · from {fmtPrice(from)}
         </p>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { scrollToTarget } from '../lib/smooth.js'
-import { categories, catShow, fmtPrice, photoOf, totalDishes } from '../data/menu.js'
+import { categories, catShow, fmtPrice, photoOf, totalDishes, showImg } from '../data/menu.js'
 import { useItemModal } from '../context/ModalContext.jsx'
 
 const BASE = import.meta.env.BASE_URL
@@ -135,7 +135,7 @@ function MenuSection({ cat, n }) {
           <h2 className="mt-2 font-elegant text-[clamp(2.6rem,6vw,4.6rem)] leading-none text-gx-cream">{cat.name}</h2>
           <Link to={`/category/${cat.id}`} className="gx-pill mt-5">Open section →</Link>
         </div>
-        <img src={BASE + catShow[cat.id].cut} alt="" loading="lazy" decoding="async" className="hidden h-36 w-48 object-contain sm:block" style={{ filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.6))' }} />
+        <img src={BASE + showImg(cat.id)} alt="" loading="lazy" decoding="async" className="hidden h-36 w-48 object-contain sm:block" style={{ filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.6))' }} />
       </div>
 
       <ul className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
@@ -150,7 +150,7 @@ function MenuSection({ cat, n }) {
                 aria-label={`Add ${it.name}, ${fmtPrice(it.price)}`}
               >
                 <span className="h-14 w-14 flex-none overflow-hidden rounded-2xl bg-gx-panel ring-1 ring-white/10">
-                  <img src={BASE + (photo || catShow[cat.id].cut)} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
+                  <img src={BASE + (photo || showImg(cat.id))} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
                 </span>
                 <span className="min-w-0 flex-1 font-elegant text-[1.35rem] leading-tight text-gx-cream transition-colors group-hover:text-gx-gold-light">{it.name}</span>
                 <span className="hidden h-px flex-1 border-b border-dotted border-white/15 sm:block" />
