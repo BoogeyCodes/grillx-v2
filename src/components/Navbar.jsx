@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { brand, categories } from '../data/menu.js'
+import { categories } from '../data/menu.js'
 import { useScrollLock } from '../lib/smooth.js'
+import OrderChoice, { OrderOptions } from './OrderChoice.jsx'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -79,9 +80,8 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={`tel:${brand.phoneRaw}`} className="hidden items-center gap-2 rounded-full bg-gx-red px-4 py-2 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-white transition-colors hover:bg-gx-red-deep sm:inline-flex">
-            Order · {brand.phone}
-          </a>
+          <OrderChoice className="hidden sm:block" />
+          <OrderChoice variant="icon" className="sm:hidden" />
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -112,7 +112,8 @@ export default function Navbar() {
               <Link key={c.id} to={`/category/${c.id}`} className="border-b border-white/5 py-2.5 font-elegant text-2xl text-gx-cream/90">{c.name}</Link>
             ))}
           </div>
-          <a href={`tel:${brand.phoneRaw}`} className="gx-btn mt-8 w-full">Call · {brand.phone}</a>
+          <div className="mt-8 font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">Order now</div>
+          <div className="mt-3"><OrderOptions onPick={() => setOpen(false)} /></div>
         </div>
       )}
     </header>

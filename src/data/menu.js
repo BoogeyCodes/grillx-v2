@@ -3,10 +3,10 @@ export const brand = {
   name: 'Grill X',
   tagline: 'Where Great Food Meets Great Moments',
   badge: 'By AW',
-  phone: '0300 400 2687',
+  phone: '03004002687',
   phoneRaw: '03004002687',
   whatsapp: '923004002687',
-  whatsappDisplay: '0300 400 2687',
+  whatsappDisplay: '03004002687',
   timing: 'Open Daily · till 3 AM',
 }
 
@@ -30,7 +30,7 @@ export const branches = [
     id: 'parkview',
     name: 'Park View City',
     address: '83, Rose Commercial, Park View City, Lahore',
-    phone: '0300 400 2687',
+    phone: '03004002687',
     whatsapp: '923004002687',
   },
 ]

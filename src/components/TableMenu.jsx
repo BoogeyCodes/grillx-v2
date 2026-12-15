@@ -8,7 +8,7 @@ import { useItemModal } from '../context/ModalContext.jsx'
 const BASE = import.meta.env.BASE_URL
 
 /** Editorial menu rows; on desktop the dish photo trails the cursor while you
- *  hover a row. On touch screens each row shows a small thumbnail instead. */
+ *  hover a dish name. On touch screens each row shows a small thumbnail instead. */
 export default function TableMenu() {
   const root = useRef(null)
   const float = useRef(null)
@@ -62,13 +62,15 @@ export default function TableMenu() {
             <li
               key={d.name}
               data-row
-              onMouseEnter={() => setHover(i)}
               className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10 py-5 transition-colors md:grid-cols-[3rem_1.2fr_1fr_auto_auto] md:gap-6 md:py-6"
             >
               <span className="hidden font-mono text-xs text-gx-muted md:block">{String(i + 1).padStart(2, '0')}</span>
               <img src={BASE + d.img} alt="" loading="lazy" className="h-14 w-14 rounded-xl object-cover md:hidden" />
               <div className="min-w-0">
-                <h3 className={`font-elegant text-2xl leading-tight transition-colors duration-300 md:text-[2.1rem] ${hover === i ? 'italic text-gx-gold-light' : 'text-gx-cream'}`}>{d.name}</h3>
+                <h3
+                  onMouseEnter={() => setHover(i)}
+                  onMouseLeave={() => setHover(-1)}
+                  className={`inline-block cursor-default font-elegant text-2xl leading-tight transition-colors duration-300 md:text-[2.1rem] ${hover === i ? 'italic text-gx-gold-light' : 'text-gx-cream'}`}>{d.name}</h3>
                 <p className="mt-0.5 truncate text-sm text-gx-muted md:hidden">{d.note}</p>
               </div>
               <p className="hidden text-sm text-gx-muted md:block">{d.note}</p>
@@ -91,21 +93,24 @@ export default function TableMenu() {
         </div>
       </div>
 
-      {/* cursor-trailing photo (desktop) */}
-      <div ref={float} className="pointer-events-none absolute left-0 top-0 z-20 hidden md:block" aria-hidden="true">
-        <div className="-translate-x-1/2 -translate-y-1/2">
-          {tableMenu.map((d, i) => (
-            <img
-              key={d.name}
-              src={BASE + d.img}
-              alt=""
-              loading="lazy"
-              className={`absolute left-0 top-0 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-[22px] object-cover shadow-[0_30px_60px_-10px_rgba(0,0,0,.8)] ring-1 ring-white/10 transition-all duration-500 ease-out ${
-                hover === i ? 'rotate-[-4deg] scale-100 opacity-100' : 'rotate-[6deg] scale-75 opacity-0'
-              }`}
-            />
-          ))}
-        </div>
+      {/* cursor-trailing photo (desktop). Hidden photos are made invisible, not just
+          transparent, so no ring, shadow or half-loaded edge can trail the cursor. */}
+      <div
+        ref={float}
+        className={`pointer-events-none absolute left-0 top-0 z-20 hidden transition-opacity duration-300 md:block ${hover === -1 ? 'opacity-0' : 'opacity-100'}`}
+        aria-hidden="true"
+      >
+        {tableMenu.map((d, i) => (
+          <img
+            key={d.name}
+            src={BASE + d.img}
+            alt=""
+            decoding="async"
+            className={`absolute left-0 top-0 h-56 w-56 max-w-none -translate-x-1/2 -translate-y-1/2 rounded-[22px] bg-gx-bg object-cover shadow-[0_30px_60px_-10px_rgba(0,0,0,.8)] transition-[transform,opacity,visibility] duration-500 ease-out ${
+              hover === i ? 'visible rotate-[-4deg] scale-100 opacity-100' : 'invisible rotate-[6deg] scale-75 opacity-0'
+            }`}
+          />
+        ))}
       </div>
     </section>
   )
