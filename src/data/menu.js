@@ -278,7 +278,7 @@ export const catShow = {
   burgers: { cut: cut('hero'), parts: 'burger', word: 'Burgers', enter: 'drop', tagline: 'Flame-grilled patties, toasted buns, stacked high and served hot.' },
   pizza: { cut: cut('supreme'), parts: 'pizza', word: 'Pizza', enter: 'spin', tagline: 'Hand-stretched and loaded edge to edge, pulled from the oven bubbling.' },
   steak: { cut: cut('jalapeno'), parts: 'steak', word: 'Steaks', enter: 'zoom', tagline: 'Chicken steaks seared over open flame and finished with signature sauces.' },
-  stuffchicken: { cut: cut('grilledchicken'), parts: 'steak', word: 'Grilled', enter: 'sizzle', tagline: 'Whole chicken, stuffed and slow-grilled till golden and juicy.' },
+  stuffchicken: { cut: cut('grilledchicken'), tile: 'images/menu-cut/stuffed-chicken-tile.webp', parts: 'steak', word: 'Grilled', enter: 'sizzle', tagline: 'Whole chicken, stuffed and slow-grilled till golden and juicy.' },
   broast: { cut: cut('crispy'), parts: 'zinger', word: 'Broast', enter: 'bounce', tagline: 'Crispy, crunchy, perfectly spiced broasted chicken.' },
   wrap: { cut: cut('shawarma'), tile: 'images/menu-cut/paratha-roll.webp', parts: 'club', word: 'Wraps', enter: 'slide', tagline: 'Shawarmas, parathas and tortilla wraps, rolled fresh to order.' },
   sandwich: { cut: cut('club'), parts: 'club', word: 'Sandwich', enter: 'flip', tagline: 'Grilled, clubbed and oven-baked. Stacked sandwiches done right.' },
