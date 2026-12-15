@@ -108,7 +108,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* Hero stage sizing: the table centre lands at ~60% of the screen. */
-.ph-stage { --pw: min(124vw, 74svh); width: var(--pw); top: calc(60svh - var(--pw) * 0.38); }
+.ph-stage { --pw: min(94vw, 58svh); width: var(--pw); top: calc(50svh - var(--pw) * 0.38); }
 @media (min-width: 768px) {
   .ph-stage { --pw: min(57vw, 98svh, 980px); top: calc(64svh - var(--pw) * 0.38); }
 }

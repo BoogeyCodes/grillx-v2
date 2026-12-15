@@ -24,6 +24,7 @@ const Platter = forwardRef(function Platter({
   marble = 'light',
   autoplay = 0,
   tilt = 0.42,
+  dishScale = 1, // >1 enlarges dishes, e.g. on narrow screens
   waitFor,
   front,
   label = 'Rotating table of dishes',
@@ -46,7 +47,7 @@ const Platter = forwardRef(function Platter({
 
   // Geometry (px) derived from the measured width.
   const R = W * 0.355 // ring radius on the table plane
-  const P = W * (n <= 5 ? 0.24 : 0.205) // plate diameter
+  const P = W * (n <= 5 ? 0.24 : 0.205) * dishScale // plate diameter
   const F = P * 1.12 // cut-out food width
   const Oy = W * 0.38 // table centre from the top of the box
   const T = W * 0.032 // table-top thickness

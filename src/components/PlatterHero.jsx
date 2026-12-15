@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useMedia } from '../lib/useMedia.js'
 import { Link, useNavigate } from 'react-router-dom'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { introDone } from '../lib/smooth.js'
@@ -24,6 +25,8 @@ export default function PlatterHero() {
   const [idx, setIdx] = useState(0)
   const [prevIdx, setPrevIdx] = useState(-1)
   const [ready, setReady] = useState(false)
+  // Phones: dishes drawn a touch smaller so they keep some space between them.
+  const narrow = useMedia('(max-width: 767px)')
   const last = useRef(0)
   const stage = useRef(null)
   const table = useRef(null)
@@ -48,7 +51,8 @@ export default function PlatterHero() {
   // Cursor parallax: table and word drift in opposite directions.
   const par = useRef(null)
   useEffect(() => {
-    if (prefersReducedMotion() || !stage.current) return
+    // Touch screens skip it: a tap fires a synthetic mousemove that would nudge the table.
+    if (prefersReducedMotion() || !stage.current || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const sx = gsap.quickTo(stage.current, 'x', { duration: 1, ease: 'power3.out' })
     const sy = gsap.quickTo(stage.current, 'y', { duration: 1, ease: 'power3.out' })
     const wx = gsap.quickTo(wordRef.current, 'x', { duration: 1.2, ease: 'power3.out' })
@@ -104,7 +108,8 @@ export default function PlatterHero() {
           {platterDishes.map((d, i) => (
             <div
               key={d.name}
-              className={`${i === 0 ? 'relative' : 'absolute left-1/2 top-0 -translate-x-1/2'} flex overflow-hidden whitespace-nowrap pb-[0.04em] font-chunk text-[clamp(3.6rem,21vw,19rem)] font-black uppercase leading-[0.86] tracking-[-0.03em] md:text-[clamp(6rem,17vw,19rem)] ${ready && i === idx ? 'is-on' : ''} ${ready && i === prevIdx ? 'is-off' : ''}`}
+              style={{ '--len': d.word.length }} // long words shrink to stay on screen
+              className={`${i === 0 ? 'relative' : 'absolute left-1/2 top-0 -translate-x-1/2'} flex overflow-hidden whitespace-nowrap pb-[0.04em] font-chunk text-[min(clamp(3.6rem,21vw,19rem),calc(124vw/var(--len)))] font-black uppercase leading-[0.86] tracking-[-0.03em] md:text-[min(clamp(6rem,17vw,19rem),calc(118vw/var(--len)))] ${ready && i === idx ? 'is-on' : ''} ${ready && i === prevIdx ? 'is-off' : ''}`}
             >
               {d.word.split('').map((ch, k) => (
                 <span
@@ -127,17 +132,21 @@ export default function PlatterHero() {
       </div>
 
       {/* the table */}
-      <div ref={stage} className="ph-stage absolute left-1/2 -translate-x-1/2">
+      {/* Centring lives on the outer box; the parallax moves only the inner one, so the two transforms never overwrite each other. */}
+      <div className="ph-stage absolute left-1/2 -translate-x-1/2">
+        <div ref={stage}>
         <Platter
           ref={table}
           dishes={dishes}
           onIndexChange={change}
           onFrontClick={(i) => navigate(`/category/${platterDishes[i].cat}`)}
           autoplay={AUTOPLAY}
+          dishScale={narrow ? 0.92 : 1}
           waitFor={introDone}
           label="Signature dishes. Drag or use the arrow keys to turn the table."
           front={(g) => <Served key={idx} dish={cur} {...g} />}
         />
+        </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[16svh] bg-gradient-to-t from-gx-bg to-transparent" />
 

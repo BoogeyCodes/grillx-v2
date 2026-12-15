@@ -47,7 +47,7 @@ export default function KitchenGrid() {
                 key={c.id}
                 data-tile
                 to={`/category/${c.id}`}
-                className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-[#120e0c] p-4 transition-colors duration-300 hover:border-gx-gold/40 md:p-5"
+                className="group relative flex aspect-[4/5] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#120e0c] p-4 transition-colors duration-300 hover:border-gx-gold/40 md:p-5"
               >
                 {/* the section's own colour, brighter on hover */}
                 <span
@@ -59,16 +59,19 @@ export default function KitchenGrid() {
                   <span className="font-mono text-[0.6rem] tracking-[0.2em] text-gx-muted">{pad(i + 1)}</span>
                   <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-gx-muted">{c.items.length} dishes</span>
                 </div>
-                <img
-                  src={BASE + catShow[c.id].cut}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute left-1/2 top-[40%] h-[44%] w-[80%] md:top-[42%] md:h-[52%] -translate-x-1/2 -translate-y-1/2 object-contain transition-transform duration-700 ease-out group-hover:-translate-y-[58%] group-hover:rotate-[-6deg] group-hover:scale-110"
-                  style={{ filter: 'drop-shadow(0 22px 22px rgba(0,0,0,.65))' }}
-                />
+                {/* the dish gets its own band between the header and the title, so it never covers the text */}
+                <div className="relative my-2 min-h-0 flex-1">
+                  <img
+                    src={BASE + (catShow[c.id].tile || catShow[c.id].cut)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 m-auto h-full w-[92%] object-contain transition-transform duration-700 ease-out group-hover:-translate-y-[6%] group-hover:rotate-[-6deg] group-hover:scale-110"
+                    style={{ filter: 'drop-shadow(0 18px 18px rgba(0,0,0,.6))' }}
+                  />
+                </div>
                 <div className="relative">
-                  <h3 className="font-elegant text-[1.7rem] leading-none text-gx-cream md:text-[2rem]">{c.name}</h3>
+                  <h3 className="font-elegant text-[1.45rem] leading-[0.95] text-gx-cream sm:text-[1.7rem] md:text-[2rem]">{c.name}</h3>
                   <div className="mt-1.5 flex items-center justify-between font-mono text-[0.58rem] uppercase tracking-[0.2em] text-gx-gold-light">
                     <span>from {fmtPrice(from)}</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>

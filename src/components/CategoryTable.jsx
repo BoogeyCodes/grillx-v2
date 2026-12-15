@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { catTheme, fmtPrice, cutOf } from '../data/menu.js'
 import { useItemModal } from '../context/ModalContext.jsx'
 import Platter from './Platter.jsx'
+import { useMedia } from '../lib/useMedia.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 const PLATES = ['black', 'white', 'copper', 'white']
@@ -17,6 +18,7 @@ export default function CategoryTable({ cat }) {
   const [idx, setIdx] = useState(0)
   const table = useRef(null)
   const { open } = useItemModal()
+  const narrow = useMedia('(max-width: 767px)')
   if (items.length < 4) return null
 
   const t = catTheme[cat.id]
@@ -77,7 +79,7 @@ export default function CategoryTable({ cat }) {
           </div>
         </div>
 
-        <div className="order-first -mx-[14vw] -mb-6 md:order-none md:mx-0 md:mb-0">
+        <div className="order-first -mx-2.5 -mb-6 md:order-none md:mx-0 md:mb-0">
           <Platter
             ref={table}
             dishes={dishes}
@@ -85,6 +87,7 @@ export default function CategoryTable({ cat }) {
             onFrontClick={(i) => add(items[i])}
             marble="dark"
             tilt={0.46}
+            dishScale={narrow ? 0.95 : 1}
             autoplay={3600}
             label={`${cat.name}. Drag or use the arrow keys to turn the table.`}
           />

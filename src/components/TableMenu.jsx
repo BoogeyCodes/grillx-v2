@@ -81,7 +81,7 @@ export default function TableMenu() {
                 className="flex items-center gap-2 rounded-full border border-gx-gold/40 px-3.5 py-2 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-gx-cream transition hover:border-gx-gold hover:bg-gx-gold hover:text-gx-bg"
                 aria-label={`Add ${d.name}, ${fmtPrice(d.price)}`}
               >
-                <span className="md:hidden">{d.price}</span>
+                <span className="whitespace-nowrap normal-case tracking-[0.12em] md:hidden">{fmtPrice(d.price)}</span>
                 <span className="hidden md:inline">Add</span> +
               </button>
             </li>
