@@ -16,13 +16,13 @@ const TABLES = {
     ['Classic Beef Burger', H + 'hero.webp', { seat: 0.2 }],
     ['Bun Plaster', M + 'bun-plaster.webp'],
     ['Texas Chicken Burger', M + 'texas-chicken-burger.webp'],
-    ['Shami Burger', M + 'shami-burger.webp'],
+    ['Shami Burger', M + 'shami-burger.webp', { seat: 0.15 }],
     ['Patty Burger', M + 'patty-burger.webp'],
     ['Zinger Tower Burger', M + 'zinger-tower-burger.webp'],
   ],
   pizza: [
     'Chicken Supreme Pizza', 'Fajita Pizza', 'Grill-X Special Pizza', 'Mexican Pizza', 'Peri Peri Pizza', 'Tikka Pizza', 'Vegetarian Pizza',
-  ].map((n) => [n, 'images/table/' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.webp', { kind: 'photo', inset: 5, plate: 'copper' }]),
+  ].map((n) => [n, 'images/table/' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.webp', { kind: 'photo', inset: 8, plate: 'copper' }]),
   steak: [
     ['Chicken Mushroom Steak', M + 'chicken-mushroom-steak.webp'],
     ['Moroccan Chicken Steak', M + 'moroccan-chicken-steak.webp'],
@@ -36,8 +36,8 @@ const TABLES = {
   ],
   sandwich: [
     ['Oven Baked Sandwich', M + 'oven-baked-sandwich.webp'],
-    ['Classic Club Sandwich', H + 'club.webp'],
-    ['Chicken Sandwich', M + 'chicken-sandwich.webp', { mask: 'linear-gradient(to top, transparent 0%, #000 34%)' }],
+    ['Classic Club Sandwich', M + 'club-sandwich-table.webp', { size: 1.3, seat: 0.04 }],
+    ['Chicken Sandwich', M + 'chicken-sandwich-table.webp', { size: 1.3, seat: 0.04 }],
   ],
   appetizer: [
     ['Chicken Nuggets with Fries', M + 'chicken-nuggets-with-fries.webp'],

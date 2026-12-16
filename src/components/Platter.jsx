@@ -17,6 +17,7 @@ const FADE = 'linear-gradient(to top, transparent 0%, #000 6%)'
  *
  * dishes: [{ key, img, kind: 'cut' | 'photo', plate: 'white' | 'black' | 'copper', label, inset? }]
  *   kind 'photo' lies flat on the plate (pizzas); inset is its margin in % of the plate.
+ *   size scales a cut-out (1 = default), seat sinks it onto the plate (fraction of its width).
  */
 const Platter = forwardRef(function Platter({
   dishes,
@@ -38,6 +39,7 @@ const Platter = forwardRef(function Platter({
   const disc = useRef(null)
   const dishEls = useRef([])
   const plateEls = useRef([])
+  const topEls = useRef([])
   const liftEls = useRef([])
   const bobEls = useRef([])
   const dropEls = useRef([])
@@ -72,6 +74,7 @@ const Platter = forwardRef(function Platter({
       el.style.zIndex = String(200 + Math.round(c * 100))
       if (liftEls.current[i]) liftEls.current[i].style.transform = `translateY(${(-f * W * 0.012).toFixed(2)}px)`
       if (plateEls.current[i]) plateEls.current[i].style.transform = `scaleY(${K}) rotate(${-r}deg)`
+      if (topEls.current[i]) topEls.current[i].style.transform = `scaleY(${K}) rotate(${-r}deg)`
     }
     if (disc.current) disc.current.style.transform = `scaleY(${K}) rotate(${-r}deg)`
     const idx = mod(Math.round(-r / step), n)
@@ -312,12 +315,27 @@ const Platter = forwardRef(function Platter({
               >
                 <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 rounded-[50%]" style={{ width: P * 1.08, height: P * K * 1.15, marginTop: -P * K * 0.42, background: 'radial-gradient(closest-side, rgba(0,0,0,.55), transparent)' }} />
                 <span ref={(el) => (plateEls.current[i] = el)} className={`pt-plate pt-plate--${d.plate || 'white'} absolute inset-0 rounded-full`}>
-                  {d.kind === 'photo' && (
-                    <img ref={(el) => (dropEls.current[i] = el)} src={BASE + d.img} alt="" draggable="false" loading="lazy" decoding="async" className="absolute rounded-full object-cover" style={{ inset: `${d.inset ?? 13}%`, width: `${100 - 2 * (d.inset ?? 13)}%`, height: `${100 - 2 * (d.inset ?? 13)}%` }} />
-                  )}
                 </span>
+                {d.kind === 'photo' && (() => {
+                  // A flat dish (pizza) sits a little above its board: a crust edge
+                  // underneath, a soft shadow on the board, and the disc on top.
+                  const sz = P * (1 - 2 * (d.inset ?? 13) / 100)
+                  const lift = P * 0.05
+                  return (
+                    <span className="pointer-events-none absolute inset-0" style={{ top: -lift }}>
+                      <span ref={(el) => (dropEls.current[i] = el)} className="absolute inset-0 block" style={{ filter: `drop-shadow(0 ${lift * 0.7}px ${lift * 0.6}px rgba(0,0,0,.55))` }}>
+                        <span ref={(el) => (liftEls.current[i] = el)} className="absolute inset-0 block">
+                          <span className="absolute rounded-[50%]" style={{ left: (P - sz) / 2, width: sz, top: P / 2 - (sz * K) / 2 + lift * 0.42, height: sz * K, background: 'linear-gradient(#a8692f, #5a3214)' }} />
+                          <span ref={(el) => (topEls.current[i] = el)} className="absolute inset-0 block">
+                            <img src={BASE + d.img} alt="" draggable="false" loading="lazy" decoding="async" className="absolute max-w-none rounded-full object-cover" style={{ left: (P - sz) / 2, top: (P - sz) / 2, width: sz, height: sz }} />
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  )
+                })()}
                 {d.kind !== 'photo' && (
-                  <span className="pointer-events-none absolute" style={{ width: F, left: (P - F) / 2, bottom: P / 2 - P * K * 0.32 - (d.seat || 0) * F }}>
+                  <span className="pointer-events-none absolute" style={{ width: F * (d.size || 1), left: (P - F * (d.size || 1)) / 2, bottom: P / 2 - P * K * 0.32 - (d.seat || 0) * F }}>
                     <span ref={(el) => (dropEls.current[i] = el)} className="block">
                       <span ref={(el) => (liftEls.current[i] = el)} className="block">
                         <span ref={(el) => (bobEls.current[i] = el)} className="block origin-bottom">
