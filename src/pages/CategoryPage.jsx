@@ -84,7 +84,7 @@ function CategoryView({ cat, index }) {
             </span>
             <img
               src={BASE + showImg(next.id)}
-              alt=""
+              alt={next.name}
               loading="lazy"
               className="hidden w-[min(30vw,340px)] object-contain transition-transform duration-700 ease-out group-hover:-rotate-6 group-hover:scale-110 md:block"
               style={{ filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.6))' }}

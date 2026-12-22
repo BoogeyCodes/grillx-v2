@@ -63,7 +63,7 @@ export default function KitchenGrid() {
                 <div className="relative my-2 min-h-0 flex-1">
                   <img
                     src={BASE + (catShow[c.id].tile || showImg(c.id))}
-                    alt=""
+                    alt={c.name}
                     loading="lazy"
                     decoding="async"
                     className="absolute inset-0 m-auto h-full w-[92%] object-contain transition-transform duration-700 ease-out group-hover:-translate-y-[6%] group-hover:rotate-[-6deg] group-hover:scale-110"

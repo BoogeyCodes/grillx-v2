@@ -65,7 +65,7 @@ export default function TableMenu() {
               className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-white/10 py-5 transition-colors md:grid-cols-[3rem_1.2fr_1fr_auto_auto] md:gap-6 md:py-6"
             >
               <span className="hidden font-mono text-xs text-gx-muted md:block">{String(i + 1).padStart(2, '0')}</span>
-              <img src={BASE + d.img} alt="" loading="lazy" className="h-14 w-14 rounded-xl object-cover md:hidden" />
+              <img src={BASE + d.img} alt={d.name} loading="lazy" className="h-14 w-14 rounded-xl object-cover md:hidden" />
               <div className="min-w-0">
                 <h3
                   onMouseEnter={() => setHover(i)}

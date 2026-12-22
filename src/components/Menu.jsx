@@ -64,7 +64,7 @@ export default function Menu() {
               {cat.items.map((it) => (
                 <li key={it.name} className="flex items-center gap-3 border-b border-dashed border-gx-red/12 py-3 last:border-b-0">
                   {photoOf(it.name) ? (
-                    <img src={BASE + photoOf(it.name)} alt="" loading="lazy" className="h-12 w-12 flex-none rounded-xl object-cover ring-1 ring-white/10" />
+                    <img src={BASE + photoOf(it.name)} alt={it.name} loading="lazy" className="h-12 w-12 flex-none rounded-xl object-cover ring-1 ring-white/10" />
                   ) : (
                     <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gx-panel2 text-gx-gold"><FoodIcon id={cat.id} size={20} /></span>
                   )}

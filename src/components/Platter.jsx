@@ -327,7 +327,7 @@ const Platter = forwardRef(function Platter({
                         <span ref={(el) => (liftEls.current[i] = el)} className="absolute inset-0 block">
                           <span className="absolute rounded-[50%]" style={{ left: (P - sz) / 2, width: sz, top: P / 2 - (sz * K) / 2 + lift * 0.42, height: sz * K, background: 'linear-gradient(#a8692f, #5a3214)' }} />
                           <span ref={(el) => (topEls.current[i] = el)} className="absolute inset-0 block">
-                            <img src={BASE + d.img} alt="" draggable="false" loading="lazy" decoding="async" className="absolute max-w-none rounded-full object-cover" style={{ left: (P - sz) / 2, top: (P - sz) / 2, width: sz, height: sz }} />
+                            <img src={BASE + d.img} alt={d.label || ''} draggable="false" loading="lazy" decoding="async" className="absolute max-w-none rounded-full object-cover" style={{ left: (P - sz) / 2, top: (P - sz) / 2, width: sz, height: sz }} />
                           </span>
                         </span>
                       </span>
@@ -339,7 +339,7 @@ const Platter = forwardRef(function Platter({
                     <span ref={(el) => (dropEls.current[i] = el)} className="block">
                       <span ref={(el) => (liftEls.current[i] = el)} className="block">
                         <span ref={(el) => (bobEls.current[i] = el)} className="block origin-bottom">
-                          <img src={BASE + d.img} alt="" draggable="false" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" className="block w-full" style={{ WebkitMaskImage: d.mask || FADE, maskImage: d.mask || FADE }} />
+                          <img src={BASE + d.img} alt={d.label || ''} draggable="false" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" className="block w-full" style={{ WebkitMaskImage: d.mask || FADE, maskImage: d.mask || FADE }} />
                         </span>
                       </span>
                     </span>

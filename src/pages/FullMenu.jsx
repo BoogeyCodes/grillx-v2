@@ -145,7 +145,7 @@ function MenuSection({ cat, n }) {
             <Link to={`/category/${cat.id}`} className="gx-pill mt-5">Open section →</Link>
           )}
         </div>
-        <img src={BASE + pic} alt="" loading="lazy" decoding="async" className="hidden h-36 w-48 object-contain sm:block" style={{ filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.6))' }} />
+        <img src={BASE + pic} alt={cat.name} loading="lazy" decoding="async" className="hidden h-36 w-48 object-contain sm:block" style={{ filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.6))' }} />
       </div>
 
       <ul className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
@@ -161,7 +161,7 @@ function MenuSection({ cat, n }) {
               >
                 {!plain && (
                   <span className="h-14 w-14 flex-none overflow-hidden rounded-2xl bg-gx-panel ring-1 ring-white/10">
-                    <img src={BASE + (photo || pic)} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
+                    <img src={BASE + (photo || pic)} alt={photo ? it.name : ''} loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
