@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react'
 import { useScrollLock } from '../lib/smooth.js'
 import Tilt from './Tilt.jsx'
-import { branches, fmtPrice } from '../data/menu.js'
+import { branches, delivery, fmtPrice } from '../data/menu.js'
+
+// Where the order is going decides the delivery charge.
+const ZONES = [
+  { id: 'inside', title: `Inside ${delivery.area}`, detail: 'Flat delivery charge.', price: fmtPrice(delivery.fee) },
+  { id: 'outside', title: `Outside ${delivery.area}`, detail: 'Charged by distance, per km. We confirm the amount on WhatsApp.', price: 'By distance' },
+]
 
 export default function CheckoutModal({ open, onClose, items, total, orderNote }) {
   const [form, setForm] = useState({ name: '', address: '', block: '', street: '' })
+  const [zone, setZone] = useState(null) // 'inside' | 'outside'
   const [err, setErr] = useState('')
 
   useScrollLock(open)
@@ -16,10 +23,17 @@ export default function CheckoutModal({ open, onClose, items, total, orderNote }
 
   if (!open) return null
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  const fee = zone === 'inside' ? delivery.fee : 0
+  const payable = total + fee
+  const pickZone = (id) => { setZone(id); setErr('') }
 
   const placeOrder = (branch) => {
     if (!form.name.trim() || !form.address.trim()) {
       setErr('Please enter your name and address first.')
+      return
+    }
+    if (!zone) {
+      setErr(`Please tell us if the address is inside or outside ${delivery.area}.`)
       return
     }
     const addressParts = [form.address.trim()]
@@ -37,10 +51,14 @@ export default function CheckoutModal({ open, onClose, items, total, orderNote }
       `New Order - Grill X\n` +
       `Branch: ${branch.name}\n\n` +
       `Name: ${form.name.trim()}\n` +
-      `Address: ${addressParts.join(', ')}\n\n` +
+      `Address: ${addressParts.join(', ')}\n` +
+      `Delivery area: ${zone === 'inside' ? 'Inside' : 'Outside'} ${delivery.area}\n\n` +
       `Order:\n` +
       lines.join('\n') +
-      `\n\nTotal: ${fmtPrice(total)}`
+      `\n\nSubtotal: ${fmtPrice(total)}\n` +
+      (zone === 'inside'
+        ? `Delivery: ${fmtPrice(fee)}\nTotal: ${fmtPrice(payable)}`
+        : `Delivery: by distance (please confirm the charge)\nTotal: ${fmtPrice(total)} + delivery`)
     if (orderNote?.trim()) msg += `\n\nOrder note: ${orderNote.trim()}`
 
     window.open(`https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank')
@@ -59,7 +77,7 @@ export default function CheckoutModal({ open, onClose, items, total, orderNote }
         <div className="flex items-center justify-between bg-gradient-to-r from-gx-panel to-gx-bg px-5 py-4">
           <div>
             <div className="font-elegant text-xl">Almost there! 🔥</div>
-            <div className="text-sm text-gx-muted">Your details &amp; branch — {fmtPrice(total)}</div>
+            <div className="text-sm text-gx-muted">Your details &amp; delivery · {fmtPrice(payable)}{zone === 'outside' && ' + delivery'}</div>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-lg text-gx-cream/70 transition hover:bg-white/10"><X /></button>
         </div>
@@ -72,7 +90,54 @@ export default function CheckoutModal({ open, onClose, items, total, orderNote }
             <Field label="Block" value={form.block} onChange={set('block')} placeholder="e.g. B" />
             <Field label="Street" value={form.street} onChange={set('street')} placeholder="e.g. 12" />
           </div>
-          {err && <div className="mt-3 rounded-lg border border-gx-red/40 bg-gx-red/10 px-3 py-2 text-sm text-gx-red">{err}</div>}
+
+          <h4 className="mb-1 mt-6 font-elegant text-base text-gx-gold">Delivering to</h4>
+          <p className="mb-3 text-xs text-gx-muted">This sets your delivery charge.</p>
+          <div role="radiogroup" aria-label="Delivery area" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {ZONES.map((z) => {
+              const on = zone === z.id
+              return (
+                <button
+                  key={z.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => pickZone(z.id)}
+                  className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left transition ${on ? 'border-gx-gold bg-gx-gold/10' : 'border-white/10 bg-gx-panel hover:border-gx-gold/50'}`}
+                >
+                  <span className={`mt-0.5 grid h-[18px] w-[18px] flex-none place-items-center rounded-full border-2 transition ${on ? 'border-gx-gold' : 'border-white/25'}`} aria-hidden="true">
+                    <span className={`h-2 w-2 rounded-full bg-gx-gold transition-transform ${on ? 'scale-100' : 'scale-0'}`} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold leading-tight text-gx-cream">{z.title}</span>
+                    <span className="mt-1 block text-xs leading-snug text-gx-muted">{z.detail}</span>
+                    <span className="mt-2 block font-elegant text-lg leading-none text-gx-gold">{z.price}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="mt-4 rounded-2xl border border-white/10 bg-gx-panel/60 px-4 py-3.5">
+            <dl className="flex flex-col gap-1.5 text-sm">
+              <div className="flex items-baseline justify-between">
+                <dt className="text-gx-muted">Subtotal</dt>
+                <dd className="text-gx-cream">{fmtPrice(total)}</dd>
+              </div>
+              <div className="flex items-baseline justify-between">
+                <dt className="text-gx-muted">Delivery</dt>
+                <dd className={zone ? 'text-gx-cream' : 'text-gx-muted'}>{zone === 'inside' ? fmtPrice(fee) : zone === 'outside' ? 'By distance' : 'Choose an area above'}</dd>
+              </div>
+              <div className="mt-1.5 flex items-baseline justify-between border-t border-white/10 pt-2.5">
+                <dt className="font-elegant text-base text-gx-cream">{zone === 'outside' ? 'Total before delivery' : 'Total'}</dt>
+                <dd className="font-elegant text-2xl leading-none text-gx-gold">{fmtPrice(payable)}</dd>
+              </div>
+            </dl>
+            {zone === 'outside' && (
+              <p className="mt-2.5 text-xs leading-snug text-gx-muted">We'll message you the delivery charge for your distance before the order leaves the kitchen.</p>
+            )}
+          </div>
+          {err && <div role="alert" className="mt-3 rounded-lg border border-gx-red/40 bg-gx-red/10 px-3 py-2 text-sm text-gx-red">{err}</div>}
 
           <h4 className="mb-1 mt-6 font-elegant text-lg text-gx-gold">Place your order</h4>
           <p className="mb-3 text-xs text-gx-muted">Tap below — your order opens in WhatsApp, ready to send.</p>

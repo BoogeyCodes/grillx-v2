@@ -12,6 +12,11 @@ export const brand = {
   timing: 'Open Daily · till 3 AM',
 }
 
+// ===== DELIVERY =====
+// A flat charge inside the home area. Anywhere else is charged by distance and agreed on
+// WhatsApp, so the site shows it as "by distance" and leaves it out of the total.
+export const delivery = { area: 'Park View City', fee: 50 }
+
 const num = (n) => Number(n).toLocaleString('en-PK')
 export const fmtPrice = (n) => 'Rs. ' + num(n)
 
