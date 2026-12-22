@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useScrollLock } from '../lib/smooth.js'
 import { useCart } from '../context/CartContext.jsx'
-import { addonOptions, fmtPrice } from '../data/menu.js'
+import { addonsFor, fmtPrice, priceLabel } from '../data/menu.js'
 
 export default function ItemModal({ base, onClose }) {
   const { add } = useCart()
   const [qty, setQty] = useState(1)
   const [addons, setAddons] = useState([])
   const [note, setNote] = useState('')
+  const [sizeIdx, setSizeIdx] = useState(0)
 
   useScrollLock(true)
   useEffect(() => {
@@ -16,8 +17,11 @@ export default function ItemModal({ base, onClose }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const chosen = addonOptions.filter((a) => addons.includes(a.id))
-  const unit = base.price + chosen.reduce((n, a) => n + a.price, 0)
+  // Sized dishes (pizza, wings, fries, rice, soup) are priced by the size picked here.
+  const size = base.sizes?.[sizeIdx]
+  const options = addonsFor(base.cat, sizeIdx)
+  const chosen = options.filter((a) => addons.includes(a.id))
+  const unit = (size ? size.price : base.price) + chosen.reduce((n, a) => n + a.price, 0)
   const lineTotal = unit * qty
   const toggle = (id) =>
     setAddons((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
@@ -25,8 +29,8 @@ export default function ItemModal({ base, onClose }) {
   const confirm = () => {
     const trimmed = note.trim()
     add({
-      id: `${base.id}|${[...addons].sort().join(',')}|${trimmed}`,
-      name: base.name,
+      id: `${base.id}|${size ? size.label : ''}|${chosen.map((a) => a.id).sort().join(',')}|${trimmed}`,
+      name: size ? `${base.name} (${size.label})` : base.name,
       price: unit,
       addons: chosen.map((a) => ({ name: a.name, price: a.price })),
       note: trimmed,
@@ -49,7 +53,11 @@ export default function ItemModal({ base, onClose }) {
         <div className="flex items-start justify-between gap-3 bg-gradient-to-r from-gx-panel to-gx-bg px-5 py-4">
           <div>
             <div className="font-elegant text-xl">{base.name}</div>
-            <div className="text-sm text-gx-gold">{fmtPrice(base.price)}</div>
+            <div className="text-sm text-gx-gold">
+              {priceLabel(base)}
+              {base.note && <span className="ml-2 text-gx-muted">· {base.note}</span>}
+            </div>
+            {base.desc && <p className="mt-1.5 max-w-[46ch] text-xs leading-relaxed text-gx-muted">{base.desc}</p>}
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 flex-none place-items-center rounded-lg text-gx-cream/70 transition hover:bg-white/10">
             <X />
@@ -57,35 +65,63 @@ export default function ItemModal({ base, onClose }) {
         </div>
 
         <div data-lenis-prevent className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-          <h4 className="mb-1 font-elegant text-base text-gx-gold">
-            Add extras <span className="ml-1 text-xs normal-case text-gx-muted">optional</span>
-          </h4>
-          <p className="mb-3 text-xs text-gx-muted">Tick anything you'd like to add on.</p>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {addonOptions.map((a) => {
-              const on = addons.includes(a.id)
-              return (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => toggle(a.id)}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition ${
-                    on ? 'border-gx-gold bg-gx-gold/15' : 'border-white/10 bg-gx-panel hover:border-gx-gold/50'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className={`grid h-5 w-5 flex-none place-items-center rounded-md border ${on ? 'border-gx-gold bg-gx-gold text-gx-bg' : 'border-white/25'}`}>
-                      {on && <Check />}
-                    </span>
-                    <span className="text-sm font-semibold text-gx-cream">{a.name}</span>
-                  </span>
-                  <span className="whitespace-nowrap text-sm font-bold text-gx-gold">+{a.price}</span>
-                </button>
-              )
-            })}
-          </div>
+          {base.sizes && (
+            <div className="mb-5">
+              <h4 className="mb-2 font-elegant text-base text-gx-gold">Choose a size</h4>
+              <div role="radiogroup" aria-label="Size" className="grid gap-2" style={{ gridTemplateColumns: `repeat(${base.sizes.length}, minmax(0, 1fr))` }}>
+                {base.sizes.map((s, i) => {
+                  const on = i === sizeIdx
+                  return (
+                    <button
+                      key={s.label}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => setSizeIdx(i)}
+                      className={`rounded-xl border px-2 py-2.5 text-center transition ${on ? 'border-gx-gold bg-gx-gold/15' : 'border-white/10 bg-gx-panel hover:border-gx-gold/50'}`}
+                    >
+                      <span className="block text-sm font-semibold text-gx-cream">{s.label}</span>
+                      <span className="block text-sm font-bold text-gx-gold">{fmtPrice(s.price)}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
-          <h4 className="mb-1 mt-5 font-elegant text-base text-gx-gold">
+          {options.length > 0 && (
+            <>
+              <h4 className="mb-1 font-elegant text-base text-gx-gold">
+                Add extras <span className="ml-1 text-xs normal-case text-gx-muted">optional</span>
+              </h4>
+              <p className="mb-3 text-xs text-gx-muted">Tick anything you'd like to add on.</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {options.map((a) => {
+                  const on = addons.includes(a.id)
+                  return (
+                    <button
+                      key={a.id}
+                      type="button"
+                      onClick={() => toggle(a.id)}
+                      className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition ${
+                        on ? 'border-gx-gold bg-gx-gold/15' : 'border-white/10 bg-gx-panel hover:border-gx-gold/50'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className={`grid h-5 w-5 flex-none place-items-center rounded-md border ${on ? 'border-gx-gold bg-gx-gold text-gx-bg' : 'border-white/25'}`}>
+                          {on && <Check />}
+                        </span>
+                        <span className="text-sm font-semibold text-gx-cream">{a.name}</span>
+                      </span>
+                      <span className="whitespace-nowrap text-sm font-bold text-gx-gold">+{a.price}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </>
+          )}
+
+          <h4 className={`mb-1 font-elegant text-base text-gx-gold ${options.length > 0 ? 'mt-5' : ''}`}>
             Special instructions <span className="ml-1 text-xs normal-case text-gx-muted">optional</span>
           </h4>
           <textarea

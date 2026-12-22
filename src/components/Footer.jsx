@@ -3,6 +3,7 @@ import { brand, branches, categories } from '../data/menu.js'
 import { Wordmark } from './Navbar.jsx'
 
 export default function Footer() {
+  const half = Math.ceil(categories.length / 2)
   return (
     <footer id="contact" className="relative overflow-hidden border-t border-white/5 bg-[#080605]">
       <div className="mx-auto max-w-[1400px] px-[max(18px,4vw)] pt-16">
@@ -15,15 +16,16 @@ export default function Footer() {
             <p className="mt-3 max-w-[38ch] text-sm text-gx-muted">Burgers, pizzas, steaks, wraps and wings, grilled to order in Park View City, Lahore.</p>
           </div>
           <FooterCol title="Sections">
-            {categories.slice(0, 6).map((c) => <FooterLink key={c.id} to={`/category/${c.id}`}>{c.name}</FooterLink>)}
+            {categories.slice(0, half).map((c) => <FooterLink key={c.id} to={`/category/${c.id}`}>{c.name}</FooterLink>)}
           </FooterCol>
           <FooterCol title="More">
-            {categories.slice(6).map((c) => <FooterLink key={c.id} to={`/category/${c.id}`}>{c.name}</FooterLink>)}
+            {categories.slice(half).map((c) => <FooterLink key={c.id} to={`/category/${c.id}`}>{c.name}</FooterLink>)}
           </FooterCol>
           <FooterCol title="Visit">
             <p className="text-sm leading-relaxed text-gx-cream/80">{branches[0].address}</p>
             <p className="text-sm text-gx-cream/80">{brand.timing}</p>
             <a href={`tel:${brand.phoneRaw}`} className="text-sm text-gx-cream/80 transition-colors hover:text-gx-gold">Call {brand.phone}</a>
+            <a href={`tel:${brand.phone2Raw}`} className="text-sm text-gx-cream/80 transition-colors hover:text-gx-gold">Landline {brand.phone2}</a>
             <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noreferrer" className="text-sm text-gx-cream/80 transition-colors hover:text-gx-gold">WhatsApp {brand.whatsappDisplay}</a>
           </FooterCol>
         </div>

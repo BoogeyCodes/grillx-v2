@@ -191,14 +191,14 @@ export default function CategoryHero({ cat, index }) {
       </div>
 
       {/* Right: every section */}
-      <nav aria-label="Menu sections" className="absolute right-[max(28px,4vw)] top-[18svh] z-30 hidden w-44 lg:block">
+      <nav aria-label="Menu sections" className="absolute right-[max(28px,4vw)] top-[18svh] z-30 hidden w-52 lg:block">
         <div className="mb-3 font-mono text-[0.58rem] uppercase tracking-[0.35em] text-gx-muted">Sections</div>
         <ul className="space-y-1.5">
           {categories.map((c) => (
             <li key={c.id}>
               <Link
                 to={`/category/${c.id}`}
-                className={`group flex items-center gap-3 font-mono text-[0.66rem] uppercase tracking-[0.18em] transition-colors ${c.id === cat.id ? 'text-gx-gold' : 'text-gx-muted/70 hover:text-gx-cream'}`}
+                className={`group flex items-center gap-3 whitespace-nowrap font-mono text-[0.66rem] uppercase tracking-[0.18em] transition-colors ${c.id === cat.id ? 'text-gx-gold' : 'text-gx-muted/70 hover:text-gx-cream'}`}
               >
                 <span className={`h-px transition-all duration-500 ${c.id === cat.id ? 'w-6 bg-gx-gold' : 'w-2 bg-gx-muted/40 group-hover:w-4'}`} />
                 {c.name}

@@ -51,7 +51,10 @@ export default function VisitSection({ heading = true }) {
             </div>
             <div data-visit-fade>
               <dt className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">Call</dt>
-              <dd className="mt-2 font-elegant text-2xl text-gx-cream"><a href={`tel:${brand.phoneRaw}`} className="transition-colors hover:text-gx-gold">{brand.phone}</a></dd>
+              <dd className="mt-2 font-elegant text-2xl text-gx-cream">
+                <a href={`tel:${brand.phoneRaw}`} className="block transition-colors hover:text-gx-gold">{brand.phone}</a>
+                <a href={`tel:${brand.phone2Raw}`} className="block transition-colors hover:text-gx-gold">{brand.phone2}</a>
+              </dd>
             </div>
             <div data-visit-fade>
               <dt className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">WhatsApp</dt>
@@ -84,7 +87,7 @@ export default function VisitSection({ heading = true }) {
                 <span className="relative grid h-16 w-16 place-items-center rounded-full bg-gx-red text-white shadow-[0_0_0_10px_rgba(255,90,31,.15),0_0_0_22px_rgba(255,90,31,.07)] transition-transform duration-500 group-hover:scale-110">
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>
                 </span>
-                <span className="font-elegant text-2xl text-gx-cream">Rose Commercial, Park View City</span>
+                <span className="font-elegant text-2xl text-gx-cream">Rose Block, Park View City</span>
                 <span className="gx-pill">Show the map</span>
               </span>
             </button>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { finishIntro, lockScroll } from '../lib/smooth.js'
-import { showcase } from '../data/menu.js'
+import { platterDishes } from '../data/menu.js'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -36,7 +36,7 @@ export default function Preloader() {
     const release = () => { if (held) { held = false; lockScroll(false) } }
     lockScroll(true)
     // Preload the first few cutouts so the hero is ready when the curtain lifts.
-    const loads = showcase.slice(0, 3).map(
+    const loads = platterDishes.slice(0, 3).map(
       (d) => new Promise((res) => { const i = new Image(); i.onload = i.onerror = res; i.src = BASE + d.img }),
     )
     const counter = { v: 0 }

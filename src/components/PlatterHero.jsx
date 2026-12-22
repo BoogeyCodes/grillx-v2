@@ -3,7 +3,7 @@ import { useMedia } from '../lib/useMedia.js'
 import { Link, useNavigate } from 'react-router-dom'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { introDone } from '../lib/smooth.js'
-import { platterDishes, catTheme, categories, fmtPrice, brand } from '../data/menu.js'
+import { platterDishes, catTheme, categories, orderItem, priceLabel, brand } from '../data/menu.js'
 import { useItemModal } from '../context/ModalContext.jsx'
 import Ingredient, { particleSets, particleSlots } from './Ingredients.jsx'
 import Platter from './Platter.jsx'
@@ -14,7 +14,7 @@ const AUTOPLAY = 4200
 const catName = (id) => categories.find((c) => c.id === id)?.name
 const catCount = (id) => categories.find((c) => c.id === id)?.items.length
 
-const dishes = platterDishes.map((d) => ({ key: d.name, img: d.img, mask: d.mask, seat: d.seat, kind: 'cut', plate: d.plate, label: `${d.name}, ${fmtPrice(d.price)}` }))
+const dishes = platterDishes.map((d) => ({ key: d.name, img: d.img, mask: d.mask, seat: d.seat, kind: 'cut', plate: d.plate, label: `${d.name}, ${priceLabel(d.item)}` }))
 
 /**
  * Landing hero: a marble lazy-susan turns through the signature dishes. The
@@ -165,10 +165,10 @@ export default function PlatterHero() {
           <h1 className="mt-2 font-elegant text-[1.9rem] leading-[0.95] text-gx-cream md:mt-3 md:text-[2.5rem]">{cur.name}</h1>
           <p className="mt-2 hidden text-sm leading-relaxed text-gx-muted md:block">{cur.desc}</p>
           <div className="mt-3 flex flex-wrap items-center gap-3 md:mt-5">
-            <span className="font-elegant text-2xl text-gx-gold-light md:text-3xl">{fmtPrice(cur.price)}</span>
+            <span className="font-elegant text-2xl text-gx-gold-light md:text-3xl">{priceLabel(cur.item)}</span>
             <button
               type="button"
-              onClick={() => open({ id: `${cur.cat}-${cur.name}`, name: cur.name, price: cur.price })}
+              onClick={() => open(orderItem(cur.cat, cur.item))}
               className="ml-auto inline-flex items-center gap-2 rounded-full bg-gx-gold px-4 py-2 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-gx-bg transition-colors hover:bg-gx-gold-light"
             >
               Add <span aria-hidden="true">+</span>
@@ -221,7 +221,7 @@ export default function PlatterHero() {
           ))}
         </ul>
       </nav>
-      <span className="sr-only" aria-live="polite">Now serving {cur.name}, {fmtPrice(cur.price)}</span>
+      <span className="sr-only" aria-live="polite">Now serving {cur.name}, {priceLabel(cur.item)}</span>
     </section>
   )
 }

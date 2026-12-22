@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { scrollToTarget } from '../lib/smooth.js'
-import { categories, catShow, fmtPrice, photoOf, totalDishes, showImg } from '../data/menu.js'
+import { artOf, categories, extras, extrasImg, orderItem, photoOf, priceLabel, showImg, totalDishes } from '../data/menu.js'
+import Sizes from '../components/Sizes.jsx'
 import { useItemModal } from '../context/ModalContext.jsx'
 
 const BASE = import.meta.env.BASE_URL
 const pad = (n) => String(n).padStart(2, '0')
+// Every section, with the card's Extras as a plain list at the end.
+const sections = [...categories, extras]
 
 export default function FullMenu() {
   const root = useRef(null)
@@ -17,8 +20,8 @@ export default function FullMenu() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return categories
-    return categories
+    if (!q) return sections
+    return sections
       .map((c) => ({ ...c, items: c.items.filter((i) => i.name.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)) }))
       .filter((c) => c.items.length)
   }, [query])
@@ -118,7 +121,7 @@ export default function FullMenu() {
           </div>
         )}
         {filtered.map((c) => (
-          <MenuSection key={c.id} cat={c} n={categories.findIndex((x) => x.id === c.id) + 1} />
+          <MenuSection key={c.id} cat={c} n={sections.findIndex((x) => x.id === c.id) + 1} />
         ))}
       </div>
     </div>
@@ -127,15 +130,22 @@ export default function FullMenu() {
 
 function MenuSection({ cat, n }) {
   const { open } = useItemModal()
+  // Extras has no page of its own: no link, and one shared picture.
+  const plain = cat.id === 'extras'
+  const pic = plain ? extrasImg : showImg(cat.id)
   return (
     <section id={`sec-${cat.id}`} data-sec className="scroll-mt-32 border-b border-white/5 py-14 md:py-20">
       <div className="mb-8 flex items-end justify-between gap-6">
         <div>
-          <div className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">{pad(n)} · {cat.items.length} dishes</div>
+          <div className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-gx-muted">{pad(n)} · {cat.items.length} {plain ? 'items' : 'dishes'}</div>
           <h2 className="mt-2 font-elegant text-[clamp(2.6rem,6vw,4.6rem)] leading-none text-gx-cream">{cat.name}</h2>
-          <Link to={`/category/${cat.id}`} className="gx-pill mt-5">Open section →</Link>
+          {plain ? (
+            <p className="mt-3 max-w-[36ch] text-sm text-gx-muted">Add one to any order. Most can also be ticked as an extra when you add a dish.</p>
+          ) : (
+            <Link to={`/category/${cat.id}`} className="gx-pill mt-5">Open section →</Link>
+          )}
         </div>
-        <img src={BASE + showImg(cat.id)} alt="" loading="lazy" decoding="async" className="hidden h-36 w-48 object-contain sm:block" style={{ filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.6))' }} />
+        <img src={BASE + pic} alt="" loading="lazy" decoding="async" className="hidden h-36 w-48 object-contain sm:block" style={{ filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.6))' }} />
       </div>
 
       <ul className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
@@ -145,16 +155,22 @@ function MenuSection({ cat, n }) {
             <li key={it.name}>
               <button
                 type="button"
-                onClick={() => open({ id: `${cat.id}-${it.name}`, name: it.name, price: it.price })}
+                onClick={() => open(orderItem(cat.id, it))}
                 className="group flex w-full items-center gap-4 border-b border-white/5 py-4 text-left"
-                aria-label={`Add ${it.name}, ${fmtPrice(it.price)}`}
+                aria-label={`Add ${it.name}, ${priceLabel(it)}`}
               >
-                <span className="h-14 w-14 flex-none overflow-hidden rounded-2xl bg-gx-panel ring-1 ring-white/10">
-                  <img src={BASE + (photo || showImg(cat.id))} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
+                {!plain && (
+                  <span className="h-14 w-14 flex-none overflow-hidden rounded-2xl bg-gx-panel ring-1 ring-white/10">
+                    <img src={BASE + (photo || artOf(it.name) || pic)} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
+                  </span>
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block font-elegant text-[1.35rem] leading-tight text-gx-cream transition-colors group-hover:text-gx-gold-light">{it.name}</span>
+                  <Sizes item={it} className="mt-0.5" />
+                  {it.note && <span className="mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-gx-muted">{it.note}</span>}
                 </span>
-                <span className="min-w-0 flex-1 font-elegant text-[1.35rem] leading-tight text-gx-cream transition-colors group-hover:text-gx-gold-light">{it.name}</span>
-                <span className="hidden h-px flex-1 border-b border-dotted border-white/15 sm:block" />
-                <span className="flex-none font-elegant text-xl text-gx-cream">{fmtPrice(it.price)}</span>
+                <span className="hidden h-px w-10 flex-none border-b border-dotted border-white/15 lg:block" />
+                <span className="flex-none whitespace-nowrap font-elegant text-xl text-gx-cream">{priceLabel(it)}</span>
                 <span className="grid h-8 w-8 flex-none place-items-center rounded-full border border-gx-gold/40 text-gx-gold transition-colors group-hover:bg-gx-gold group-hover:text-gx-bg" aria-hidden="true">+</span>
               </button>
             </li>

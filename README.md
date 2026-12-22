@@ -1,6 +1,6 @@
 # GRILLX by AW (v2)
 
-Website for **GRILLX by AW**, a flame-grill restaurant at 83 Rose Commercial,
+Website for **GRILLX by AW**, a flame-grill restaurant at 83-Commercial, Rose Block,
 Park View City, Lahore. Open daily till 3 AM.
 
 **Live:** https://boogeycodes.github.io/grillx-v2/

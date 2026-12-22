@@ -87,6 +87,8 @@ const shapes = {
   ketchup: <path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12Z" fill="#c4161c" />,
   crumb: <path d="M6 9l5-4 7 3 1 7-6 4-6-3Z" fill="#c98a3c" stroke="#9b6424" strokeWidth=".8" />,
   parmesan: <path d="M4 16 12 5l8 11Z" fill="#fff1c4" stroke="#e7d08a" strokeWidth=".8" />,
+  scallion: <circle cx="12" cy="12" r="6.5" fill="none" stroke="#6fbf3f" strokeWidth="3.4" />,
+  grain: <ellipse cx="12" cy="12" rx="3" ry="7" fill="#fffaf0" stroke="#e6dcc4" strokeWidth=".8" transform="rotate(35 12 12)" />,
 }
 
 /** Which ingredients fly around which dish. */
@@ -99,6 +101,8 @@ export const particleSets = {
   club: ['tomato', 'lettuce', 'cheese', 'fry', 'onion', 'tomato', 'lettuce', 'fry', 'cheese', 'sesame'],
   fries: ['fry', 'salt', 'ketchup', 'fry', 'cheese', 'fry', 'salt', 'fry', 'ketchup', 'chili'],
   pasta: ['basil', 'chili', 'tomato', 'parmesan', 'garlic', 'basil', 'chili', 'parmesan', 'tomato', 'peppercorn'],
+  wok: ['chili', 'scallion', 'garlic', 'sesame', 'scallion', 'chili', 'peppercorn', 'garlic', 'scallion', 'sesame'],
+  rice: ['grain', 'scallion', 'grain', 'chili', 'grain', 'scallion', 'grain', 'garlic', 'grain', 'scallion'],
 }
 
 // Fixed layout around the dish: [left%, top%, size px, rotate°, depth]

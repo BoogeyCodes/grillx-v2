@@ -4,7 +4,8 @@ import { useGSAP } from '@gsap/react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsapSetup.js'
 import CategoryHero from '../components/CategoryHero.jsx'
 import CategoryTable from '../components/CategoryTable.jsx'
-import { categories, catShow, fmtPrice, photoOf, showImg } from '../data/menu.js'
+import { artOf, categories, catShow, EMBLEM, isWok, orderItem, photoOf, priceLabel, showImg } from '../data/menu.js'
+import Sizes from '../components/Sizes.jsx'
 import { useItemModal } from '../context/ModalContext.jsx'
 
 const BASE = import.meta.env.BASE_URL
@@ -54,7 +55,7 @@ function CategoryView({ cat, index }) {
               <h2 className="font-elegant text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] text-gx-cream">
                 {cat.name},
                 <br />
-                <em className="text-gx-gold-light">fresh off the grill.</em>
+                <em className="text-gx-gold-light">{isWok(cat.id) ? 'straight from the wok.' : 'fresh off the grill.'}</em>
               </h2>
             </div>
             <p className="max-w-[34ch] text-gx-muted md:text-right">Tap any dish to add extras or special instructions before it goes in your order.</p>
@@ -101,25 +102,29 @@ function CategoryView({ cat, index }) {
 function DishCard({ item, cat, n }) {
   const { open } = useItemModal()
   const photo = photoOf(item.name)
-  const add = () => open({ id: `${cat.id}-${item.name}`, name: item.name, price: item.price })
+  const art = artOf(item.name) || showImg(cat.id)
+  const add = () => open(orderItem(cat.id, item))
   return (
     <article data-card className="group relative flex flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#120e0c] transition-colors duration-300 hover:border-gx-gold/40">
       <button type="button" onClick={add} className="relative block aspect-[4/3] overflow-hidden bg-[radial-gradient(circle_at_50%_60%,rgba(255,90,31,.25),transparent_70%)]" aria-label={`Add ${item.name}`}>
         {photo ? (
           <img src={BASE + photo} alt={item.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
         ) : (
-          <img src={BASE + showImg(cat.id)} alt={item.name} loading="lazy" className="h-full w-full object-contain p-6 transition-transform duration-700 ease-out group-hover:scale-110" />
+          <img src={BASE + art} alt={art === EMBLEM ? '' : item.name} loading="lazy" decoding="async" className={`h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-110 ${art === EMBLEM ? 'p-16 opacity-60' : 'p-6'}`} />
         )}
         <span className="absolute left-4 top-4 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.2em] text-gx-cream">{pad(n)}</span>
       </button>
-      <div className="flex flex-1 items-end justify-between gap-3 p-5">
-        <div className="min-w-0">
-          <h3 className="font-elegant text-[1.6rem] leading-tight text-gx-cream">{item.name}</h3>
-          <div className="mt-1 font-elegant text-xl text-gx-gold-light">{fmtPrice(item.price)}</div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-elegant text-[1.6rem] leading-tight text-gx-cream">{item.name}</h3>
+        {item.note && <div className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-gx-muted">{item.note}</div>}
+        {item.desc && <p className="mt-1.5 text-sm leading-snug text-gx-muted">{item.desc}</p>}
+        <Sizes item={item} className="mt-2" />
+        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+          <div className="font-elegant text-xl text-gx-gold-light">{priceLabel(item)}</div>
+          <button type="button" onClick={add} className="gx-pill flex-none" aria-label={`Add ${item.name}, ${priceLabel(item)}`}>
+            Add +
+          </button>
         </div>
-        <button type="button" onClick={add} className="gx-pill flex-none" aria-label={`Add ${item.name}, ${fmtPrice(item.price)}`}>
-          Add +
-        </button>
       </div>
     </article>
   )

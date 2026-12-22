@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { catTheme, fmtPrice } from '../data/menu.js'
+import { catTheme, orderItem, priceLabel } from '../data/menu.js'
 import { useItemModal } from '../context/ModalContext.jsx'
 import Platter from './Platter.jsx'
 import { useMedia } from '../lib/useMedia.js'
@@ -24,9 +24,9 @@ const TABLES = {
     'Chicken Supreme Pizza', 'Fajita Pizza', 'Grill-X Special Pizza', 'Mexican Pizza', 'Peri Peri Pizza', 'Tikka Pizza', 'Vegetarian Pizza',
   ].map((n) => [n, 'images/table/' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.webp', { kind: 'photo', inset: 8, plate: 'copper' }]),
   steak: [
-    ['Chicken Mushroom Steak', M + 'chicken-mushroom-steak.webp'],
-    ['Moroccan Chicken Steak', M + 'moroccan-chicken-steak.webp'],
-    ['Tarragon Chicken Steak', M + 'tarragon-chicken-steak.webp'],
+    ['Garlic Mushroom Chicken', M + 'steak-tile.webp', { size: 1.12 }],
+    ['Moroccan Chicken', M + 'moroccan-chicken-steak.webp'],
+    ['Tarragon Chicken', M + 'tarragon-chicken-steak.webp'],
   ],
   wrap: [
     ['Paratha Roll', M + 'paratha-roll.webp'],
@@ -41,7 +41,7 @@ const TABLES = {
   ],
   appetizer: [
     ['Chicken Nuggets with Fries', M + 'chicken-nuggets-with-fries.webp'],
-    ['Chicken Tenders with Fries', M + 'chicken-tenders-with-fries.webp'],
+    ['Chicken Tender Bites with Fries', M + 'chicken-tenders-with-fries.webp'],
     ['Grilled Chicken Wings', M + 'grilled-chicken-wings.webp'],
     ['Sesame Honey Wings', M + 'sesame-honey-wings.webp', { mask: 'linear-gradient(90deg, transparent 0%, #000 14%), linear-gradient(to top, transparent 0%, #000 8%)' }],
   ],
@@ -77,9 +77,9 @@ export default function CategoryTable({ cat }) {
 
   const t = catTheme[cat.id]
   const cur = items[idx]
-  const add = (it) => open({ id: `${cat.id}-${it.name}`, name: it.name, price: it.price })
+  const add = (it) => open(orderItem(cat.id, it))
   const dishes = picks.map(({ it, img, extra }, i) => ({
-    key: it.name, img, kind: 'cut', plate: PLATES[i % PLATES.length], label: `${it.name}, ${fmtPrice(it.price)}`, ...extra,
+    key: it.name, img, kind: 'cut', plate: PLATES[i % PLATES.length], label: `${it.name}, ${priceLabel(it)}`, ...extra,
   }))
 
   return (
@@ -102,7 +102,7 @@ export default function CategoryTable({ cat }) {
             </div>
             <h3 className="mt-2 font-elegant text-[2.2rem] leading-none text-gx-cream md:text-[2.8rem]">{cur.name}</h3>
             <div className="mt-4 flex items-center gap-4">
-              <span className="font-elegant text-3xl" style={{ color: t.ink }}>{fmtPrice(cur.price)}</span>
+              <span className="font-elegant text-3xl" style={{ color: t.ink }}>{priceLabel(cur)}</span>
               <button type="button" onClick={() => add(cur)} className="rounded-full bg-gx-gold px-5 py-2.5 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-gx-bg transition-colors hover:bg-gx-gold-light">
                 Add to order +
               </button>

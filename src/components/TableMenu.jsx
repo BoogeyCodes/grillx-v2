@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
-import { tableMenu, totalDishes, fmtPrice } from '../data/menu.js'
+import { tableMenu, totalDishes, sectionsWord, orderItem, priceLabel } from '../data/menu.js'
 import { useItemModal } from '../context/ModalContext.jsx'
 
 const BASE = import.meta.env.BASE_URL
@@ -53,7 +53,7 @@ export default function TableMenu() {
             </h2>
           </div>
           <p className="max-w-[34ch] text-gx-muted md:text-right">
-            A few crowd favourites to start with. The full line-up runs to {totalDishes} dishes across twelve sections.
+            A few crowd favourites to start with. The full line-up runs to {totalDishes} dishes across {sectionsWord} sections.
           </p>
         </div>
 
@@ -74,14 +74,14 @@ export default function TableMenu() {
                 <p className="mt-0.5 truncate text-sm text-gx-muted md:hidden">{d.note}</p>
               </div>
               <p className="hidden text-sm text-gx-muted md:block">{d.note}</p>
-              <span className="hidden font-elegant text-2xl text-gx-cream md:block">{fmtPrice(d.price)}</span>
+              <span className="hidden whitespace-nowrap font-elegant text-2xl text-gx-cream md:block">{priceLabel(d.item)}</span>
               <button
                 type="button"
-                onClick={() => open({ id: `${d.cat}-${d.name}`, name: d.name, price: d.price })}
+                onClick={() => open(orderItem(d.cat, d.item))}
                 className="flex items-center gap-2 rounded-full border border-gx-gold/40 px-3.5 py-2 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-gx-cream transition hover:border-gx-gold hover:bg-gx-gold hover:text-gx-bg"
-                aria-label={`Add ${d.name}, ${fmtPrice(d.price)}`}
+                aria-label={`Add ${d.name}, ${priceLabel(d.item)}`}
               >
-                <span className="whitespace-nowrap normal-case tracking-[0.12em] md:hidden">{fmtPrice(d.price)}</span>
+                <span className="whitespace-nowrap normal-case tracking-[0.12em] md:hidden">{priceLabel(d.item)}</span>
                 <span className="hidden md:inline">Add</span> +
               </button>
             </li>

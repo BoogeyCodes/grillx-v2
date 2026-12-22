@@ -39,7 +39,7 @@ export default function Visit() {
               <span className="-mb-[0.18em] block overflow-hidden pb-[0.18em] pr-[0.1em]"><span className="block">Pull up</span></span>
               <span className="-mb-[0.18em] block overflow-hidden pb-[0.18em] pr-[0.1em]"><span className="block">a <em className="text-gx-gold-light">chair.</em></span></span>
             </h1>
-            <p className="mt-6 max-w-[42ch] text-gx-muted">Dine in at Rose Commercial or order from home. The kitchen stays open till 3 AM, every day.</p>
+            <p className="mt-6 max-w-[42ch] text-gx-muted">Dine in at Rose Block, Park View City, or order from home. The kitchen stays open till 3 AM, every day.</p>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[480px] overflow-hidden rounded-[28px] border border-white/10 md:mr-0">
             <img data-hero-img src={BASE + 'images/food/restaurant.webp'} alt="Inside GRILLX by AW: the lit sign over the yellow counter, with diners at the tables" className="h-full w-full object-cover" width="960" height="1200" />

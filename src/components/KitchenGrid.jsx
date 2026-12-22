@@ -2,12 +2,12 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsapSetup.js'
-import { categories, catShow, catTheme, fmtPrice, showImg } from '../data/menu.js'
+import { categories, catShow, catTheme, fmtPrice, sectionsWord, showImg } from '../data/menu.js'
 
 const BASE = import.meta.env.BASE_URL
 const pad = (n) => String(n).padStart(2, '0')
 
-/** All twelve sections as tiles: the cut-out dish lifts and turns on hover. */
+/** Every menu section as a tile: the cut-out dish lifts and turns on hover. */
 export default function KitchenGrid() {
   const root = useRef(null)
 
@@ -31,7 +31,7 @@ export default function KitchenGrid() {
           <div>
             <div className="gx-kicker mb-5"><span className="h-px w-10 bg-gx-gold/60" /> Explore the kitchen</div>
             <h2 className="font-elegant text-[clamp(2.8rem,6.5vw,5.8rem)] leading-[0.92] text-gx-cream">
-              Twelve sections.
+              <span className="capitalize">{sectionsWord}</span> sections.
               <br />
               <em className="text-gx-gold-light">One</em> fire.
             </h2>
