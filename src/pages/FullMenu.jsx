@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup.js'
 import { scrollToTarget } from '../lib/smooth.js'
-import { artOf, categories, extras, extrasImg, orderItem, photoOf, priceLabel, showImg, totalDishes } from '../data/menu.js'
+import { categories, extras, extrasImg, orderItem, photoOf, priceLabel, showImg, totalDishes } from '../data/menu.js'
 import Sizes from '../components/Sizes.jsx'
 import { useItemModal } from '../context/ModalContext.jsx'
 
@@ -150,7 +150,7 @@ function MenuSection({ cat, n }) {
 
       <ul className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
         {cat.items.map((it) => {
-          const photo = photoOf(it.name)
+          const photo = photoOf(it.name, cat.id)
           return (
             <li key={it.name}>
               <button
@@ -161,11 +161,12 @@ function MenuSection({ cat, n }) {
               >
                 {!plain && (
                   <span className="h-14 w-14 flex-none overflow-hidden rounded-2xl bg-gx-panel ring-1 ring-white/10">
-                    <img src={BASE + (photo || artOf(it.name) || pic)} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
+                    <img src={BASE + (photo || pic)} alt="" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-110 ${photo ? 'object-cover' : 'object-contain p-1.5'}`} />
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
                   <span className="block font-elegant text-[1.35rem] leading-tight text-gx-cream transition-colors group-hover:text-gx-gold-light">{it.name}</span>
+                  {it.desc && <span className="mt-1 block text-[0.72rem] leading-snug text-gx-muted">{it.desc}</span>}
                   <Sizes item={it} className="mt-0.5" />
                   {it.note && <span className="mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-gx-muted">{it.note}</span>}
                 </span>

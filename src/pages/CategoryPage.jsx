@@ -4,7 +4,7 @@ import { useGSAP } from '@gsap/react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsapSetup.js'
 import CategoryHero from '../components/CategoryHero.jsx'
 import CategoryTable from '../components/CategoryTable.jsx'
-import { artOf, categories, catShow, EMBLEM, isWok, orderItem, photoOf, priceLabel, showImg } from '../data/menu.js'
+import { categories, catShow, isWok, orderItem, photoOf, priceLabel, showImg } from '../data/menu.js'
 import Sizes from '../components/Sizes.jsx'
 import { useItemModal } from '../context/ModalContext.jsx'
 
@@ -101,8 +101,7 @@ function CategoryView({ cat, index }) {
 
 function DishCard({ item, cat, n }) {
   const { open } = useItemModal()
-  const photo = photoOf(item.name)
-  const art = artOf(item.name) || showImg(cat.id)
+  const photo = photoOf(item.name, cat.id)
   const add = () => open(orderItem(cat.id, item))
   return (
     <article data-card className="group relative flex flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#120e0c] transition-colors duration-300 hover:border-gx-gold/40">
@@ -110,7 +109,7 @@ function DishCard({ item, cat, n }) {
         {photo ? (
           <img src={BASE + photo} alt={item.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
         ) : (
-          <img src={BASE + art} alt={art === EMBLEM ? '' : item.name} loading="lazy" decoding="async" className={`h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-110 ${art === EMBLEM ? 'p-16 opacity-60' : 'p-6'}`} />
+          <img src={BASE + showImg(cat.id)} alt={item.name} loading="lazy" decoding="async" className="h-full w-full object-contain p-6 transition-transform duration-700 ease-out group-hover:scale-110" />
         )}
         <span className="absolute left-4 top-4 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.2em] text-gx-cream">{pad(n)}</span>
       </button>

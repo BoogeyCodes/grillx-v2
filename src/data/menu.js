@@ -18,44 +18,34 @@ export const fmtPrice = (n) => 'Rs. ' + num(n)
 const img = (name) => 'images/food/' + name
 
 // ===== DISH PHOTOS =====
-// Most come from grillxofficial.com.pk (resized to WebP); a few were supplied by the owner.
+// Most come from grillxofficial.com.pk (resized to WebP); a few were supplied by the owner;
+// the dishes neither had a picture of use free stock photographs chosen to match the dish.
 const slugify = (s) => s.toLowerCase().replace(/à/g, 'a').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 // Photo files in public/images/menu.
-const PHOTOS = new Set(['beef-patty-burger', 'behari-kabab-pizza', 'broast', 'bun-plaster', 'cheese-lover-pizza', 'chicken-a-la-kiev', 'chicken-cheese-shawarma', 'chicken-chowmein', 'chicken-corn-soup', 'chicken-fajita-burger', 'chicken-jalapeno-steak', 'chicken-mushroom-steak', 'chicken-nuggets-with-fries', 'chicken-parmesan', 'chicken-pepper-steak', 'chicken-sandwich', 'chicken-shawarma', 'chicken-supreme-pizza', 'chicken-tenders-with-fries', 'chicken-tikka-sandwich', 'chutney-roll', 'classic-beef-burger', 'classic-club-sandwich', 'crispy-chicken-strips-with-fries', 'crispy-chicken-wings', 'crispy-crunch-burger', 'crown-crust-pizza', 'fajita-pizza', 'fettuccine-alfredo', 'fish-burger-seasonal', 'fish-chips-seasonal', 'garlic-chicken-mushroom-steak', 'garlic-mayo-fries', 'grill-x-special-pizza', 'grilled-chicken-burger', 'grilled-chicken-cheese-sandwich', 'grilled-chicken-wings', 'hot-sour-soup', 'kabab-stuffer-pizza', 'loaded-fries', 'malai-boti-pizza', 'masala-fries', 'mexican-pizza', 'moroccan-chicken-steak', 'nugget-wrap', 'oven-baked-sandwich', 'paratha-roll', 'patty-burger', 'penne-arrabiata', 'peri-peri-pizza', 'pizza-fries', 'plain-fries', 'sesame-honey-wings', 'shami-burger', 'shawarma-platter', 'special-crunchy-pasta', 'spicy-fettuccine', 'spicy-grilled-chicken', 'sweet-chilli-wings', 'tarragon-chicken-steak', 'texas-chicken-burger', 'tikka-pizza', 'tortilla-wrap', 'vegetable-chowmein', 'vegetarian-pizza', 'yum-pum-burger', 'zinger-burger', 'zinger-paratha', 'zinger-shawarma', 'zinger-tower-burger', 'garlic-mushroom-chicken', 'pepperoni-pizza', 'steak-sizzler'])
-// Dish -> photo file, where the two differ: dishes renamed on the printed menu keep
-// their photo, and a few unusable source photos (hands in shot, wrong dish, extreme
-// close-ups, a stock watermark) borrow the closest dish instead.
+const PHOTOS = new Set(['beef-patty-burger', 'behari-kabab-pizza', 'broast', 'bun-plaster', 'cheese-lover-pizza', 'chicken-a-la-kiev', 'chicken-cheese-shawarma', 'chicken-chowmein', 'chicken-corn-soup', 'chicken-fajita-burger', 'chicken-jalapeno-steak', 'chicken-mushroom-steak', 'chicken-nuggets-with-fries', 'chicken-parmesan', 'chicken-pepper-steak', 'chicken-sandwich', 'chicken-shawarma', 'chicken-supreme-pizza', 'chicken-tenders-with-fries', 'chicken-tikka-sandwich', 'chutney-roll', 'classic-beef-burger', 'classic-club-sandwich', 'crispy-chicken-strips-with-fries', 'crispy-chicken-wings', 'crispy-crunch-burger', 'crown-crust-pizza', 'fajita-pizza', 'fettuccine-alfredo', 'fish-burger-seasonal', 'fish-chips-seasonal', 'garlic-chicken-mushroom-steak', 'garlic-mayo-fries', 'grill-x-special-pizza', 'grilled-chicken-burger', 'grilled-chicken-cheese-sandwich', 'grilled-chicken-wings', 'hot-sour-soup', 'kabab-stuffer-pizza', 'loaded-fries', 'malai-boti-pizza', 'masala-fries', 'mexican-pizza', 'moroccan-chicken-steak', 'nugget-wrap', 'oven-baked-sandwich', 'paratha-roll', 'patty-burger', 'penne-arrabiata', 'peri-peri-pizza', 'pizza-fries', 'plain-fries', 'sesame-honey-wings', 'shami-burger', 'shawarma-platter', 'special-crunchy-pasta', 'spicy-fettuccine', 'spicy-grilled-chicken', 'sweet-chilli-wings', 'tarragon-chicken-steak', 'texas-chicken-burger', 'tikka-pizza', 'tortilla-wrap', 'vegetable-chowmein', 'vegetarian-pizza', 'yum-pum-burger', 'zinger-burger', 'zinger-paratha', 'zinger-shawarma', 'zinger-tower-burger', 'garlic-mushroom-chicken', 'pepperoni-pizza', 'steak-sizzler',
+  // stock photographs (Pexels licence), one per dish; "-with-rice" is the same dish plated with rice
+  'mushrooms-melted-burger', 'beef-fillet-cheese-burger', 'zinger-wrap', 'chef-special-dhaka-chicken', 'golden-crunch-tempura-prawns', 'fish-balls', 'chicken-momos', 'szechuan-momos', 'zinger-loaded-fries', 'spicy-dragon-soup', 'grill-x-special-soup', 'shanghai-noodles', 'grill-x-special-chowmein', 'garlic-fried-rice', 'vegetable-fried-rice', 'egg-fried-rice', 'chicken-fried-rice', 'chicken-masala-rice', 'grill-x-special-rice', 'quarter-broast', 'half-broast', 'full-broast', 'pepper-steak', 'chicken-manchurian-delight', 'kung-pao-chicken', 'classic-black-pepper-chicken', 'special-chicken-mongolian', 'thai-cashewnut-chicken', 'hot-garlic-chicken', 'chicken-teriyaki', 'chicken-chilli-dry', 'beef-with-black-pepper-sauce', 'szechuan-beef-delights', 'crispy-beijing-beef', 'beef-chilli-dry', 'szechuan-style-prawns', 'kung-pao-prawns', 'chef-special-prawns', 'hot-garlic-prawns', 'prawns-with-chilli-onion', 'crunchy-chicken-wrap', 'chicken-with-hot-garlic-sauce', 'chicken-manchurian-delight-with-rice', 'classic-black-pepper-chicken-with-rice', 'kung-pao-chicken-with-rice', 'chicken-teriyaki-with-rice', 'special-mongolian-chicken', 'chicken-chilli-dry-with-rice', 'thai-cashewnut-chicken-with-rice', 'beef-with-black-pepper-sauce-with-rice', 'crispy-beijing-beef-with-rice', 'szechuan-beef-delight', 'beef-chilli-dry-with-rice', 'fried-fish-with-sweet-chilli-sauce', 'kung-pao-fish', 'fish-with-hot-garlic-sauce', 'grill-x-special-fish', 'kung-pao-fish-with-rice', 'fried-fish-with-sweet-chilli-sauce-with-rice', 'fish-with-hot-garlic-sauce-with-rice', 'grill-x-special-fish-with-rice'])
+// Dish -> photo file, where the two differ: dishes renamed on the printed menu keep their photo.
 const PHOTO_ALIAS = {
-  'chicken-fajita-burger': 'grilled-chicken-burger',
-  'chicken-cheese-shawarma': 'chicken-shawarma',
-  'chicken-tikka-sandwich': 'chicken-sandwich',
-  'pepper-steak': 'steak-sizzler',
   'tarragon-chicken': 'tarragon-chicken-steak',
   'moroccan-chicken': 'moroccan-chicken-steak',
   'chicken-tender-bites-with-fries': 'chicken-tenders-with-fries',
-  'quarter-broast': 'broast',
-  'half-broast': 'broast',
-  'full-broast': 'broast',
   'finger-fish': 'fish-chips-seasonal',
 }
 const fileOf = (name) => PHOTO_ALIAS[slugify(name)] || slugify(name)
-/** Real photo for a menu item, or null when there is none. */
-export const photoOf = (name) => (PHOTOS.has(fileOf(name)) ? 'images/menu/' + fileOf(name) + '.webp' : null)
-
-// Dish artwork lifted from the restaurant's printed menu card (upscaled, background
-// removed). Used for the newer sections that have no photographs yet.
-const card = (name) => 'images/card/' + name + '.webp'
-const ART = { 'chicken-momos': 'momos', 'szechuan-momos': 'momos' }
-// Dishes with no picture whose section picture would show the wrong food (wings for a
-// prawn dish). They get the house emblem until a real photo arrives.
-export const EMBLEM = 'images/brand/grillx-emblem.webp'
-const NO_STAND_IN = new Set(['chef-special-dhaka-chicken', 'golden-crunch-tempura-prawns', 'fish-balls'])
-/** Cut-out artwork for a dish that has no photo: card art, the emblem, or null (use the section picture). */
-export const artOf = (name) => {
-  const slug = slugify(name)
-  if (ART[slug]) return card(ART[slug])
-  return NO_STAND_IN.has(slug) ? EMBLEM : null
+// Sections whose dishes come plated with rice: a dish that is also sold on its own
+// gets its own "-with-rice" photo there.
+const WITH_RICE = new Set(['chickenrice', 'beefrice', 'seafoodrice'])
+/** Real photo for a menu item (as served in section catId), or null when there is none. */
+export const photoOf = (name, catId) => {
+  const file = fileOf(name)
+  if (WITH_RICE.has(catId) && PHOTOS.has(file + '-with-rice')) return 'images/menu/' + file + '-with-rice.webp'
+  return PHOTOS.has(file) ? 'images/menu/' + file + '.webp' : null
 }
+
+// Section artwork lifted from the restaurant's printed menu card (upscaled, background
+// removed): the hero and tile pictures of the wok sections.
+const card = (name) => 'images/card/' + name + '.webp'
 
 // ===== BRANCH (single location) =====
 export const branches = [
@@ -172,7 +162,7 @@ export const categories = [
     id: 'broast',
     name: 'Broast',
     emoji: '🍗',
-    banner: img('broast.webp'),
+    banner: 'images/menu/half-broast.webp',
     items: [
       { name: 'Quarter Broast', price: 700, desc: 'Leg, thigh, fries, dip sauce and 1 bun.' },
       { name: 'Half Broast', price: 1300, desc: '2 legs, 2 thighs, 1 bun, 1 fries and 2 dips.' },
@@ -476,12 +466,12 @@ export const tableMenu = [
   { cat: 'burgers', name: 'Zinger Burger', note: 'Crispy fillet, soft bun, house sauce', img: img('burger.webp') },
   { cat: 'pizza', name: 'Tikka Pizza', note: 'Spiced tikka chunks on a cheesy base', img: img('pizza.webp') },
   { cat: 'wrap', name: 'Paratha Roll', note: 'Flaky paratha, rolled fresh to order', img: 'images/menu/paratha-roll.webp' },
-  { cat: 'broast', name: 'Quarter Broast', note: 'Crunchy, perfectly spiced broasted chicken', img: img('broast.webp') },
+  { cat: 'broast', name: 'Quarter Broast', note: 'Crunchy, perfectly spiced broasted chicken', img: 'images/menu/quarter-broast.webp' },
   { cat: 'stuffchicken', name: 'Spicy Grilled Chicken', note: 'Slow-grilled till golden and juicy', img: img('grilledchicken.webp') },
   { cat: 'appetizer', name: 'Sesame Honey Wings', note: 'Sticky, sweet and showered in sesame', img: img('wings.webp') },
   { cat: 'noodles', name: 'Chicken Chowmein', note: 'Wok-tossed with that street-style char', img: img('chowmein.webp') },
   { cat: 'fries', name: 'Garlic Mayo Fries', note: 'Golden fries, garlic mayo drizzle', img: img('fries.webp') },
-].map((d) => ({ ...d, item: itemOf(d.cat, d.name), price: priceOf(d.cat, d.name), img: photoOf(d.name) || d.img }))
+].map((d) => ({ ...d, item: itemOf(d.cat, d.name), price: priceOf(d.cat, d.name), img: photoOf(d.name, d.cat) || d.img }))
 
 export const totalDishes = categories.reduce((n, c) => n + c.items.length, 0)
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
